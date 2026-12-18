@@ -13,9 +13,17 @@ We can remove list items in various ways.
 
 ## Remove an item by it's value
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/36be37744a" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+fruits.remove("banana")
+print(fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+['apple', 'cherry']
+```
 
 ### What happens if value is not in the list?
 Python will throw an error.
@@ -23,9 +31,19 @@ Python will throw an error.
 error
 {: .label .label-red }
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/dfe0217c42" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+fruits.remove("mango")
+```
+
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    fruits.remove("mango")
+ValueError: list.remove(x): x not in list
+```
 
 
 ## Remove an item by it's index position
@@ -38,32 +56,71 @@ This can be done in two ways.
 ## `pop()`
 If the specified index doesn't exist `pop()` will throw an error.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/d36dffb07c" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+removed_item = fruits.pop(1)
+print("Removed:", removed_item)
+print("Remaining:", fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+Removed: banana
+Remaining: ['apple', 'cherry']
+```
 
 If we do not provide an index position to `pop()`, It will remove the last item in the list.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/cd9d9cbe78" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+removed_item = fruits.pop()
+print("Removed:", removed_item)
+print("Remaining:", fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+Removed: cherry
+Remaining: ['apple', 'banana']
+```
 
 ## `del`
 
-<br>
 Using `del` we can either delete a single item in the list or we can delete the entire list from the memory.
 
 ### Delete a single item with `del`
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/82d4dc559f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+del fruits[0]
+print(fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+['banana', 'cherry']
+```
 
 ### Delete the entire list `del`
 
 error
 {: .label .label-red }
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/8a766dd69e" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+del fruits
+print(fruits)  # Raises NameError because fruits no longer exists
+```
+
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 3, in <module>
+    print(fruits)  # Raises NameError because fruits no longer exists
+          ^^^^^^
+NameError: name 'fruits' is not defined
+```

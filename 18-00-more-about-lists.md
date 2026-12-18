@@ -11,24 +11,65 @@ We need to look some more features of lists now as we have learned concepts like
 
 ## Access each items in a List using `loops`
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/cf601bafc8" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+```
+
+Output
+{: .label .label-green }
+```text
+apple
+banana
+cherry
+```
 
 ## Loop a list using it's `index` with `range()` function
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/495dbf2863" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+for i in range(len(fruits)):
+    print(i, fruits[i])
+```
+
+Output
+{: .label .label-green }
+```text
+0 apple
+1 banana
+2 cherry
+```
 
 ## Creating a List from a string
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/8ea58e2966" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+word = "Python"
+letters = list(word)
+print(letters)
+
+sentence = "Learn Python Programming"
+words = sentence.split()
+print(words)
+```
+
+Output
+{: .label .label-green }
+```text
+['P', 'y', 't', 'h', 'o', 'n']
+['Learn', 'Python', 'Programming']
+```
 
 ## Create a string from a list
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/e4add302b3" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+words = ["Learn", "Python", "Programming"]
+sentence = " ".join(words)
+print(sentence)
+```
+
+Output
+{: .label .label-green }
+```text
+Learn Python Programming
+```

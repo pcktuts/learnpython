@@ -24,24 +24,59 @@ A `while` loop is executed as long as a condition is `True`.
 while(boolean condition):
     # statements to be executed if condition is true
 ```
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/d2ab01582e" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+count = 1
+while count <= 5:
+    print(count)
+    count += 1
+```
+
+Output
+{: .label .label-green }
+```text
+1
+2
+3
+4
+5
+```
 
 
 ## for loop
 
 We can use `for` loop to iterate over a sequence of items such as (strings, lists, tuples, dict etc).
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/dc923eea3e" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+```
+
+Output
+{: .label .label-green }
+```text
+apple
+banana
+cherry
+```
 
 ### We can Loop over strings like this
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/6c4e1dffa9" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+for char in "Python":
+    print(char)
+```
+
+Output
+{: .label .label-green }
+```text
+P
+y
+t
+h
+o
+n
+```
 
 ## range() Function
 
@@ -54,7 +89,16 @@ for x in range(start, stop, step):
     print(x)
 ```
 
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/0f70e272d6" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+for num in range(2, 10, 2):
+    print(num)
+```
+
+Output
+{: .label .label-green }
+```text
+2
+4
+6
+8
+```

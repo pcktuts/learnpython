@@ -13,22 +13,65 @@ Scope means the life of a variable. We have mainly two scopes.
 * Global scope
 * Local scope
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/d306875ef2" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+global_var = "I am global"
+
+def show_scope():
+    local_var = "I am local"
+    print(local_var)
+    print(global_var)
+
+show_scope()
+print(global_var)
+# print(local_var)  # Would raise NameError: not accessible outside function
+```
+
+Output
+{: .label .label-green }
+```text
+I am local
+I am global
+I am global
+```
 
 ## Global keyword
 `global` is a keyword which makes the variable global.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/832a8919fd" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+def create_global():
+    global message
+    message = "Created inside function"
+
+create_global()
+print(message)
+```
+
+Output
+{: .label .label-green }
+```text
+Created inside function
+```
 
 Changing the global variable using the `global` keyword in local scope.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/f03b08bda2" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+counter = 10
+
+def update_counter():
+    global counter
+    counter = 25
+
+print("Before:", counter)
+update_counter()
+print("After:", counter)
+```
+
+Output
+{: .label .label-green }
+```text
+Before: 10
+After: 25
+```
 
 
 

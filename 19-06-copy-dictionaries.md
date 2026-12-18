@@ -15,12 +15,36 @@ We can copy a dict in 2 ways.
 
 ## `copy()` method
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/c07303fc23" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+dict1 = {"brand": "Maruti", "model": "Swift"}
+dict2 = dict1.copy()
+dict2["model"] = "Baleno"
+
+print("dict1:", dict1)
+print("dict2:", dict2)
+```
+
+Output
+{: .label .label-green }
+```text
+dict1: {'brand': 'Maruti', 'model': 'Swift'}
+dict2: {'brand': 'Maruti', 'model': 'Baleno'}
+```
 
 ## `dict()` method
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/497569d96a" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+dict1 = {"brand": "Maruti", "model": "Swift"}
+dict2 = dict(dict1)
+dict2["model"] = "Baleno"
+
+print("dict1:", dict1)
+print("dict2:", dict2)
+```
+
+Output
+{: .label .label-green }
+```text
+dict1: {'brand': 'Maruti', 'model': 'Swift'}
+dict2: {'brand': 'Maruti', 'model': 'Baleno'}
+```

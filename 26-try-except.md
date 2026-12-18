@@ -15,47 +15,129 @@ There are 3 blocks of code
 * `except` block will handle the error, code inside this block will be executed when an error occurs.
 * `finally` This block is optional and will be always executed whether we had an error or not.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/6fc0c0c1e4" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+try:
+    print(undefined_variable)
+except NameError:
+    print("An error occurred: variable is not defined")
+
+print("Program continues running")
+```
+
+Output
+{: .label .label-green }
+```text
+An error occurred: variable is not defined
+Program continues running
+```
 
 ## Handling specific kind of Exceptions
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/37669a9353" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+try:
+    num = int("abc")
+    result = 10 / num
+except ValueError:
+    print("Invalid number format")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+```
+
+Output
+{: .label .label-green }
+```text
+Invalid number format
+```
 
 
 ## Else
 We can use `else` in `try` `except` block, `else` will be executed when there are no errors.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/25ce9846a2" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+try:
+    result = 10 / 2
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print("Division succeeded, result:", result)
+```
+
+Output
+{: .label .label-green }
+```text
+Division succeeded, result: 5.0
+```
 
 
 ## Finally
 `finally` block will be always executed regardless of an error happended or not.This can be useful for cleaning up resources and closing objects which might use memory.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/10eaa8d3d9" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Handled ZeroDivisionError")
+finally:
+    print("Cleanup: finally block always executes")
+```
+
+Output
+{: .label .label-green }
+```text
+Handled ZeroDivisionError
+Cleanup: finally block always executes
+```
 
 ## Printing exception messages
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/7d36481991" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+try:
+    result = 10 / 0
+except ZeroDivisionError as err:
+    print(f"Error details: {err}")
+```
+
+Output
+{: .label .label-green }
+```text
+Error details: division by zero
+```
 
 
 ## Raise an exception
 We can forcefully raise an exception using the `raise` keyword.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/5735296cc0" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+error
+{: .label .label-red }
+```python
+age = -5
+if age < 0:
+    raise ValueError("Age cannot be negative")
+```
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/1762219b4b" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 3, in <module>
+    raise ValueError("Age cannot be negative")
+ValueError: Age cannot be negative
+```
+
+error
+{: .label .label-red }
+```python
+value = "hello"
+if not isinstance(value, int):
+    raise TypeError("Only integers are allowed")
+```
+
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 3, in <module>
+    raise TypeError("Only integers are allowed")
+TypeError: Only integers are allowed
+```
 

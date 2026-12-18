@@ -19,8 +19,8 @@ prompt in windows and type this command and press enter.
 C:\Users\Krishnadas>py --version
 ```
 This will output something like this, version number can be different depending upon the version you install.
-```
-Python 3.9.1
+```text
+Python 3.13.2
 ```
 
 ## Installing a code editor
@@ -64,8 +64,8 @@ This is called `REPL`, Read Evaluate Print Loop. You can type a valid python com
 a block of code it will be executed once block is completed.
 ```bash
 python-tutorials :✗ python # For Windows type py
-Python 3.9.1 (v3.9.1:1e5d33e9b9, Dec  7 2020, 12:10:52) 
-[Clang 6.0 (clang-600.0.57)] on darwin
+Python 3.13.2 (main, Feb  4 2025, 14:51:09)
+[Clang 16.0.0] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
 >>> print("Hi")
 Hi

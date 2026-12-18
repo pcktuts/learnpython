@@ -14,52 +14,98 @@ In the below code we tried to print single quote `'` in the out put. But in pyth
 
 error
 {: .label .label-red }
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/91527a604e" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+print('It's a sunny day')
+```
 
-<br>
+Output
+{: .label .label-red }
+```text
+  File "main.py", line 1
+    print('It's a sunny day')
+                           ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
 
 ## Solution: Add an escape character
 When we add an escape character before a character, then python will not consider it as it's syntax. It will print it exactly as it is.
 
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/f410f38d85" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+print('It\'s a sunny day')
+```
+
+Output
+{: .label .label-green }
+```text
+It's a sunny day
+```
 
 ## Adding new lines in String
 We can add new lines in strings using `\n`
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/6a7d894f75" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+```python
+print("Hello\nWorld")
+```
+
+Output
+{: .label .label-green }
+```text
+Hello
+World
+```
 
 ## Adding tab in String
 We can add tab in strings using `\t`
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/c4b6398c0f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+```python
+print("Name:\tAlice")
+```
+
+Output
+{: .label .label-green }
+```text
+Name:	Alice
+```
 
 ## What if we want to escape `\` itself?
 Suppose if we want `\` to be part of our output how we can do that?. We can put double `\\` so that first `\` will be treated as an escape character so that the second one will be printed out.
-<br>
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/b90966441f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
-<br>
+
+```python
+print("C:\\Users\\Student")
+```
+
+Output
+{: .label .label-green }
+```text
+C:\Users\Student
+```
 
 # Raw strings
 A raw string can be used by prefixing the string with **`r`** or **`R`**, which allows for backslashes to be included without the need to escape them. 
-<br><br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/3178d21552" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+```python
+print(r"C:\Users\Student\new_folder")
+```
+
+Output
+{: .label .label-green }
+```text
+C:\Users\Student\new_folder
+```
 
 But if `\(backslash)` comes at the end in raw string it will throw an error.
-<br><br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/74c190f572" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+error
+{: .label .label-red }
+```python
+print(r"C:\Users\Student\")
+```
+
+Output
+{: .label .label-red }
+```text
+  File "main.py", line 1
+    print(r"C:\Users\Student\")
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```

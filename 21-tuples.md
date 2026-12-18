@@ -23,32 +23,80 @@ my_tuple = (1, 2, 3)
 ## Creating tuple with one item
 If there is only one item in tuple we have to add a `,` after the first element otherwise it is treated as a string.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/70a0c02d0d" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+single_tuple = ("apple",)
+not_a_tuple = ("apple")
+
+print(type(single_tuple))
+print(type(not_a_tuple))
+```
+
+Output
+{: .label .label-green }
+```text
+<class 'tuple'>
+<class 'str'>
+```
 
 ## Change tuple values
 
 You cannot directly change tuples values. Let's see what will happen if we try that.
 
+error
+{: .label .label-red }
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/cd33973aa7" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ("apple", "banana", "cherry")
+fruits[1] = "mango"
+```
+
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    fruits[1] = "mango"
+    ~~~~~~^^^
+TypeError: 'tuple' object does not support item assignment
+```
 
 ## Workaround for changing a tuple value
 
 Convert the tuple into a list then append values then convert it back to a tuple again.
 
+```python
+fruits = ("apple", "banana", "cherry")
+temp_list = list(fruits)
+temp_list.append("mango")
+fruits = tuple(temp_list)
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/24a1e0bd75" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+print(fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+('apple', 'banana', 'cherry', 'mango')
+```
 
 ## Accessing tuple items
 We can access individual elements using it's index value and use for loop to print all the items.
 
+```python
+fruits = ("apple", "banana", "cherry")
+print("First item:", fruits[0])
+print("Last item:", fruits[-1])
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/1d07f5fc3e" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+for fruit in fruits:
+    print(fruit)
+```
+
+Output
+{: .label .label-green }
+```text
+First item: apple
+Last item: cherry
+apple
+banana
+cherry
+```

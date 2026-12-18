@@ -11,13 +11,36 @@ parent: Loops
 ## Break statement
 `break` statement is used to exit from a loop before it has finished it's iteration. It can be used with both `while` loop and `for` loop.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/f9a149d9d0" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry", "mango"]
+for fruit in fruits:
+    if fruit == "cherry":
+        break
+    print(fruit)
+```
+
+Output
+{: .label .label-green }
+```text
+apple
+banana
+```
 
 ## Continue statement
 `continue` statement is used to stop the current iteration of a loop. It can be used with both `while` loop and `for` loop.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/1fb0ad9525" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry", "mango"]
+for fruit in fruits:
+    if fruit == "banana":
+        continue
+    print(fruit)
+```
+
+Output
+{: .label .label-green }
+```text
+apple
+cherry
+mango
+```

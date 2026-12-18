@@ -8,6 +8,16 @@ parent: Strings
 ---
 # Concatenate Strings
 Concatenate means combining strings. We can use the `+` operator for that.
-<br><br>
 
-<iframe src="https://trinket.io/embed/python3/1f3a2fa3ae" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+```python
+first_name = "Learn"
+last_name = "Python"
+full_name = first_name + " " + last_name
+print(full_name)
+```
+
+Output
+{: .label .label-green }
+```text
+Learn Python
+```

@@ -9,23 +9,70 @@ parent: Strings
 # String formatting
 
 When you try to combine a `string` and a `number` it will result in an error as listed below.
-<br><br>
-<div class="code-example">
-    <iframe src="https://trinket.io/embed/python3/308eeb7832" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
-<br>
+
+error
+{: .label .label-red }
+```python
+age = 25
+message = "My age is " + age
+print(message)
+```
+
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    message = "My age is " + age
+              ~~~~~~~~~~~~~^~~~~
+TypeError: can only concatenate str (not "int") to str
+```
 
 ## Solution 1: use `Explicit` type casting to solve the problem.
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/3b959d7037" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
 
-<br>
+```python
+age = 25
+message = "My age is " + str(age)
+print(message)
+```
+
+Output
+{: .label .label-green }
+```text
+My age is 25
+```
 
 ## Solution 2: Combine strings and numbers by using the inbuilt `format()` method.
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/235fadde5d" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+```python
+name = "Alice"
+age = 25
+message = "My name is {} and I am {} years old.".format(name, age)
+print(message)
+```
+
+Output
+{: .label .label-green }
+```text
+My name is Alice and I am 25 years old.
+```
+
+## Solution 3: Use `f-strings` (Recommended in Python 3.12+)
+Formatted string literals (`f-strings`) are the cleanest and fastest way to format strings in modern Python. Since Python 3.12, you can even reuse the same quote type inside `{}` expressions.
+
+```python
+name = "Alice"
+age = 25
+user = {"role": "developer"}
+
+print(f"My name is {name} and I am {age} years old.")
+print(f"Role: {user["role"]}")  # Reusing double quotes works in Python 3.12+
+```
+
+Output
+{: .label .label-green }
+```text
+My name is Alice and I am 25 years old.
+Role: developer
+```
 

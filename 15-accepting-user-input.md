@@ -9,13 +9,37 @@ While creating real applications we need to accept input from a user and perform
 
 Let's try asking some basic informations from a user.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/e33168135c" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+name = input("Enter your name: ")
+city = input("Enter your city: ")
+print(f"Hello {name}, welcome from {city}!")
+```
+
+Example Output
+{: .label .label-green }
+```text
+Enter your name: Anu
+Enter your city: Kochi
+Hello Anu, welcome from Kochi!
+```
 
 ## `input()` always returns a string
 No matter whether you typed a number or string the default data type of all the inputs are always a string. We can use the explicit type casting if we want to convert it. Let's prove it from the below example.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/22c0678154" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+age_text = input("Enter your age: ")
+print("Before conversion:", type(age_text))
+
+age = int(age_text)
+print("After conversion:", type(age))
+print(f"Next year you will be {age + 1}")
+```
+
+Example Output
+{: .label .label-green }
+```text
+Enter your age: 21
+Before conversion: <class 'str'>
+After conversion: <class 'int'>
+Next year you will be 22
+```

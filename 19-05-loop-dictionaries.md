@@ -14,13 +14,38 @@ We can loop through a dictionary using a for loop, by using `items()` method we 
 for key, value in mydict.items():
     print(key, value)
 ```
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/b1d68345ef" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+student = {"name": "Anu", "age": 22, "course": "Python"}
+for key, value in student.items():
+    print(f"{key}: {value}")
+```
+
+Output
+{: .label .label-green }
+```text
+name: Anu
+age: 22
+course: Python
+```
 
 ## Looping a List of Dictonaries
 While building a real world application most of the time the data comes in this format in Python. So understanding this is important.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/93c3a61a44" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+users = [
+    {"name": "Anu", "role": "Developer"},
+    {"name": "Rahul", "role": "Designer"},
+    {"name": "Meera", "role": "Tester"},
+]
+
+for user in users:
+    print(f"{user["name"]} - {user["role"]}")
+```
+
+Output
+{: .label .label-green }
+```text
+Anu - Developer
+Rahul - Designer
+Meera - Tester
+```

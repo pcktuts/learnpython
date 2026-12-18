@@ -12,13 +12,33 @@ parent: Loops
 
 We can use `else` in loops too, it will be executed when the loops finishes it's execution.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/95bc473c50" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+for i in range(1, 4):
+    print(i)
+else:
+    print("Loop finished successfully!")
+```
+
+Output
+{: .label .label-green }
+```text
+1
+2
+3
+Loop finished successfully!
+```
 
 ## pass
 For some reasons if we need to skip the content of the loop, we can use the `pass` statement like we used in `if else`
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/6803ec2264" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+for item in [1, 2, 3]:
+    pass  # Empty loop placeholder
+print("Done")
+```
+
+Output
+{: .label .label-green }
+```text
+Done
+```

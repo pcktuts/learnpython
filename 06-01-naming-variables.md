@@ -41,7 +41,20 @@ In the above example value of `a` is `Python`, value of `b` is `PHP` and value o
 
 ### Assign same Value to Multiple Variables
 
-<iframe src="https://trinket.io/embed/python3/f63d63c553" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+```python
+x = y = z = "Python"
+print(x)
+print(y)
+print(z)
+```
+
+Output
+{: .label .label-green }
+```text
+Python
+Python
+Python
+```
 When you write large programs or when you work as a team in a company, it is important that you must use some standards so that it will be easier for you and other team memebers to easily understand the code.
 
 ### Some of the commonly used variable naming conventions

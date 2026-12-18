@@ -14,20 +14,55 @@ A list can be sorted in several ways as listed below.
 
 ## Alphabetic sorting
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/1af1adeb7f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["orange", "mango", "kiwi", "apple", "banana"]
+fruits.sort()
+print("Ascending:", fruits)
+
+fruits.sort(reverse=True)
+print("Descending:", fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+Ascending: ['apple', 'banana', 'kiwi', 'mango', 'orange']
+Descending: ['orange', 'mango', 'kiwi', 'banana', 'apple']
+```
 
 ## Numerical sorting
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/dbc11f5ae0" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+numbers = [100, 50, 65, 82, 23]
+numbers.sort()
+print("Ascending:", numbers)
+
+numbers.sort(reverse=True)
+print("Descending:", numbers)
+```
+
+Output
+{: .label .label-green }
+```text
+Ascending: [23, 50, 65, 82, 100]
+Descending: [100, 82, 65, 50, 23]
+```
 
 ## Custom sorting using a function
 
 You need to understand what is a function before we can learn this, which we will cover in later sessions. Make sure you understand what is a function before reading this. 
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/8ab450fd09" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+def distance_from_50(n):
+    return abs(n - 50)
+
+numbers = [100, 50, 65, 82, 23]
+numbers.sort(key=distance_from_50)
+print(numbers)
+```
+
+Output
+{: .label .label-green }
+```text
+[50, 65, 23, 82, 100]
+```

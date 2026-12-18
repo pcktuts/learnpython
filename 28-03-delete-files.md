@@ -11,9 +11,23 @@ parent : Files
 
 We can make use of the inbuilt `os` module in Python to delete files. It is always safer to check whether the file exists before deleting it.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/5a531918e7" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+import os
+
+file_name = "notes.txt"
+
+if os.path.exists(file_name):
+    os.remove(file_name)
+    print(f"{file_name} deleted successfully.")
+else:
+    print(f"The file {file_name} does not exist.")
+```
+
+Output (if `notes.txt` does not exist)
+{: .label .label-green }
+```text
+The file notes.txt does not exist.
+```
 
 ## Remove a folder
 **We can delete only empty folders**

@@ -9,6 +9,19 @@ parent: Dictionaries
 # Nested Dictionaries
 A dictionary containing another dictionary is called a nested dictionary. A dictionary can contain any valid Python data types nested upto any level. Understanding nested data structures is really important in building real world applications.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/f9b669fb3f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+students = {
+    "student1": {"name": "Anu", "age": 22},
+    "student2": {"name": "Rahul", "age": 24},
+}
+
+print(students["student1"]["name"])
+print(students["student2"]["age"])
+```
+
+Output
+{: .label .label-green }
+```text
+Anu
+24
+```

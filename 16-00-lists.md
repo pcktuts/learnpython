@@ -20,9 +20,16 @@ x = [1, 2, 3]
 
 ## Creating a list
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/0abce73023" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+print(fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+['apple', 'banana', 'cherry']
+```
 
 ## Properties of a list
 
@@ -34,42 +41,94 @@ x = [1, 2, 3]
 
 ## List items can be of any data type(string, integer, boolean etc)
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/0803bf149a" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+names = ["Alice", "Bob", "Charlie"]
+numbers = [10, 20, 30, 40]
+flags = [True, False, True]
+
+print(names)
+print(numbers)
+print(flags)
+```
+
+Output
+{: .label .label-green }
+```text
+['Alice', 'Bob', 'Charlie']
+[10, 20, 30, 40]
+[True, False, True]
+```
 
 ## List is a collection which is ordered
 Individual items in a list can be accessed with it's index.
 
-<br>
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/068f2a5b84" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+print(fruits[0])
+print(fruits[1])
+print(fruits[-1])
+```
+
+Output
+{: .label .label-green }
+```text
+apple
+banana
+cherry
+```
 
 ## List items are changeable(mutable)
 
 We can change the individual items in a list with it's index.
-<br>
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/5eada88770" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+fruits[1] = "mango"
+print(fruits)
+```
+
+Output
+{: .label .label-green }
+```text
+['apple', 'mango', 'cherry']
+```
 
 ## A single List can contain different types of data types(string, integer, boolean)
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/61e95702ee" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+mixed_list = ["Python", 3, True, 99.5]
+print(mixed_list)
+```
+
+Output
+{: .label .label-green }
+```text
+['Python', 3, True, 99.5]
+```
 
 ## `type()` of list is `<class 'list'>`
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/3b362bc147" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+print(type(fruits))
+```
+
+Output
+{: .label .label-green }
+```text
+<class 'list'>
+```
 
 ## len() 
 We can use the inbuilt `len()` method to find the number of items in a list.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/dd2d83dcd9" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+print(len(fruits))
+```
+
+Output
+{: .label .label-green }
+```text
+3
+```

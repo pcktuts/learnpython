@@ -12,9 +12,29 @@ In python we can have one loop inside another loop. Such kinds of loops are call
 
 ### Example: printing multiplication table with nested for loops
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/b09fa6070c" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(f"{i} x {j} = {i * j}")
+    print("---")
+```
+
+Output
+{: .label .label-green }
+```text
+1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+---
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+---
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+---
+```
 
 # Infinite loops
 
@@ -23,7 +43,21 @@ A loop which runs forever are called `inifinite` loops. It will make our system 
 warning, it might crash your system
 {: .label .label-red }
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/a98d74a0c4" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+# Infinite loop example (press Ctrl + C to stop if you run this)
+count = 1
+while count > 0:
+    print(count)
+    count += 1  # Condition count > 0 never becomes False
+```
+
+Output (continues indefinitely)
+{: .label .label-red }
+```text
+1
+2
+3
+4
+...
+```
 

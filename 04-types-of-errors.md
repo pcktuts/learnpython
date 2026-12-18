@@ -16,16 +16,60 @@ Syntax is rules of the programming lanugage such as which character are valid an
 * If there is any syntax error the code is not going to run
 
 In the below example we are missing the closing `"` double quotes which will throw the syntax error.
-<iframe src="https://trinket.io/embed/python3/827dd0746f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+Error
+{: .label .label-red }
+```python
+print("Hello, World!)
+```
+
+Output
+{: .label .label-red }
+```text
+  File "main.py", line 1
+    print("Hello, World!)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
 
 ## Run Time error
 * If there is a run time error some part of the code may give an output
-<iframe src="https://trinket.io/embed/python3/1610e3d0da" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+Error
+{: .label .label-red }
+```python
+print("Starting calculation...")
+result = 10 / 0
+print(result)
+```
+
+Output
+{: .label .label-red }
+```text
+Starting calculation...
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    result = 10 / 0
+             ~~~^~~
+ZeroDivisionError: division by zero
+```
 
 ## Semantic Error
 * This can be the most difficult to fix. There won't be any error actually. But it might not be what the programmer intended.
 
-<iframe src="https://trinket.io/embed/python3/36a1d90f9d" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+```python
+# Intended: calculate the average of 10 and 20 (expected: 15.0)
+num1 = 10
+num2 = 20
+average = num1 + num2 / 2  # Missing parentheses: (num1 + num2) / 2
+print(f"Average: {average}")
+```
+
+Output
+{: .label .label-green }
+```text
+Average: 20.0
+```
 
 ## In general what can happen if things goes wrong
 1. Program crashes, stops running

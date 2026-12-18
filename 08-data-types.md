@@ -26,4 +26,24 @@ Below listed are the data types in Python. Makred in **bold** are the ones that 
 | Binary Types | bytes, bytearray, memoryview
 
 To know the type of a variable you can use python's inbuilt function like this.
-<iframe src="https://trinket.io/embed/python3/8750ce1222" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+age = 20
+name = "Muhammed"
+score = 95.6
+is_active = True
+
+print(type(age))
+print(type(name))
+print(type(score))
+print(type(is_active))
+```
+
+Output
+{: .label .label-green }
+```text
+<class 'int'>
+<class 'str'>
+<class 'float'>
+<class 'bool'>
+```

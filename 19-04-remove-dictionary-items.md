@@ -17,24 +17,60 @@ Let's see how each of these works with an example
 
 ## `pop()` will remove item with a specified key name
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/82ead8ad61" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+car = {"brand": "Maruti", "model": "Swift", "year": 2024}
+removed = car.pop("model")
+print("Removed:", removed)
+print(car)
+```
+
+Output
+{: .label .label-green }
+```text
+Removed: Swift
+{'brand': 'Maruti', 'year': 2024}
+```
 
 ## `popitem()` will remove the last inserted item from version `3.7` before that it will be a random item.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/e32d136f7d" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+car = {"brand": "Maruti", "model": "Swift", "year": 2024}
+last_item = car.popitem()
+print("Removed:", last_item)
+print(car)
+```
+
+Output
+{: .label .label-green }
+```text
+Removed: ('year', 2024)
+{'brand': 'Maruti', 'model': 'Swift'}
+```
 
 ## `del` keyword removes item with a specified key. It can be also used to delete the entire dict from memory as well.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/0b530cbff0" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+car = {"brand": "Maruti", "model": "Swift", "year": 2024}
+del car["model"]
+print(car)
+```
+
+Output
+{: .label .label-green }
+```text
+{'brand': 'Maruti', 'year': 2024}
+```
 
 ## `clear()` empties the dict
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/fcad4a647b" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+car = {"brand": "Maruti", "model": "Swift", "year": 2024}
+car.clear()
+print(car)
+```
+
+Output
+{: .label .label-green }
+```text
+{}
+```

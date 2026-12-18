@@ -12,6 +12,20 @@ We can add new item to a dict in two ways
 * Using new key index.
 * Passing non existent keys to `update()` method
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/87b1c70a33" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+car = {"brand": "Maruti", "model": "Swift"}
+
+# Add using new key
+car["year"] = 2024
+
+# Add using update()
+car.update({"color": "blue"})
+
+print(car)
+```
+
+Output
+{: .label .label-green }
+```text
+{'brand': 'Maruti', 'model': 'Swift', 'year': 2024, 'color': 'blue'}
+```

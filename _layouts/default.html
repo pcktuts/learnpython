@@ -7,6 +7,20 @@ layout: table_wrappers
 <html lang="{{ site.lang | default: 'en-US' }}">
 {% include head.html %}
 <body>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lpm-code-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-code-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-code-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-code-theme', 'light');
+      }
+    })();
+  </script>
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
     <symbol id="svg-link" viewBox="0 0 24 24">
       <title>Link</title>
@@ -82,6 +96,18 @@ layout: table_wrappers
         </div>
       {% endif %}
       {% include header_custom.html %}
+      <div class="code-theme-header-wrap">
+        <button
+          type="button"
+          id="code-theme-header-toggle"
+          class="code-theme-toggle-pill"
+          aria-label="Toggle code block theme between dark and light"
+          aria-pressed="false"
+        >
+          <span class="code-theme-icon" aria-hidden="true"></span>
+          <span class="code-theme-label">Dark code</span>
+        </button>
+      </div>
       {% if site.aux_links %}
         <nav aria-label="Auxiliary" class="aux-nav">
           <ul class="aux-nav-list">
@@ -203,5 +229,417 @@ layout: table_wrappers
   </div>
 
 
+  <style>
+    .code-theme-header-wrap {
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      flex-shrink: 0;
+    }
+
+    .code-theme-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      line-height: 1.2;
+      color: #44434d;
+      background-color: #f5f6fa;
+      border: 1px solid #d4d1da;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .code-theme-toggle-pill:hover,
+    .code-theme-toggle-pill:focus-visible {
+      color: #1f1e24;
+      background-color: #ebedf5;
+      border-color: #b5b0c0;
+    }
+
+    html[data-code-theme="dark"] .code-theme-toggle-pill {
+      color: #e6edf3;
+      background-color: #161b22;
+      border-color: #30363d;
+    }
+
+    html[data-code-theme="dark"] .code-theme-toggle-pill:hover,
+    html[data-code-theme="dark"] .code-theme-toggle-pill:focus-visible {
+      background-color: #21262d;
+      border-color: #8b949e;
+    }
+
+    .code-theme-toggle-pill svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .code-copy-wrapper {
+      position: relative;
+    }
+
+    #main-content div.highlighter-rouge.code-copy-wrapper {
+      overflow: visible;
+    }
+
+    #main-content div.highlighter-rouge.code-copy-wrapper > div.highlight {
+      overflow-x: auto;
+    }
+
+    #main-content div.highlighter-rouge.code-copy-wrapper pre.highlight {
+      padding-right: 6rem;
+    }
+
+    .code-block-actions {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .code-theme-btn,
+    .copy-code-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.75rem;
+      font-family: inherit;
+      line-height: 1.2;
+      color: #5c5962;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4d1da;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .code-theme-btn {
+      padding: 0.25rem 0.4rem;
+    }
+
+    .code-copy-wrapper:hover .code-theme-btn,
+    .code-copy-wrapper:hover .copy-code-button,
+    .code-theme-btn:focus-visible,
+    .copy-code-button:focus-visible {
+      opacity: 1;
+      color: #27262b;
+      background-color: #ffffff;
+      border-color: #b5b0c0;
+    }
+
+    .copy-code-button.copied {
+      opacity: 1;
+      color: #155724;
+      background-color: #d4edda;
+      border-color: #c3e6cb;
+    }
+
+    .code-theme-btn svg,
+    .copy-code-button svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Dark theme for code blocks */
+    html[data-code-theme="dark"] #main-content div.highlighter-rouge,
+    html[data-code-theme="dark"] #main-content .highlight,
+    html[data-code-theme="dark"] #main-content figure.highlight {
+      background-color: #161b22;
+      border-color: #30363d;
+      color: #e6edf3;
+    }
+
+    html[data-code-theme="dark"] #main-content div.language-text.highlighter-rouge,
+    html[data-code-theme="dark"] #main-content div.language-plaintext.highlighter-rouge {
+      background-color: #0d1117;
+      border-color: #30363d;
+      color: #c9d1d9;
+    }
+
+    html[data-code-theme="dark"] #main-content div.highlighter-rouge pre.highlight,
+    html[data-code-theme="dark"] #main-content div.highlighter-rouge pre.highlight code,
+    html[data-code-theme="dark"] #main-content figure.highlight pre,
+    html[data-code-theme="dark"] #main-content figure.highlight code {
+      background-color: transparent;
+      color: #e6edf3;
+    }
+
+    html[data-code-theme="dark"] #main-content div.language-text.highlighter-rouge pre.highlight,
+    html[data-code-theme="dark"] #main-content div.language-text.highlighter-rouge pre.highlight code,
+    html[data-code-theme="dark"] #main-content div.language-plaintext.highlighter-rouge pre.highlight,
+    html[data-code-theme="dark"] #main-content div.language-plaintext.highlighter-rouge pre.highlight code {
+      color: #c9d1d9;
+    }
+
+    html[data-code-theme="dark"] .code-theme-btn,
+    html[data-code-theme="dark"] .copy-code-button {
+      color: #c9d1d9;
+      background-color: rgba(33, 38, 45, 0.92);
+      border-color: #30363d;
+    }
+
+    html[data-code-theme="dark"] .code-copy-wrapper:hover .code-theme-btn,
+    html[data-code-theme="dark"] .code-copy-wrapper:hover .copy-code-button,
+    html[data-code-theme="dark"] .code-theme-btn:focus-visible,
+    html[data-code-theme="dark"] .copy-code-button:focus-visible {
+      color: #f0f6fc;
+      background-color: #30363d;
+      border-color: #8b949e;
+    }
+
+    html[data-code-theme="dark"] .copy-code-button.copied {
+      color: #7ee787;
+      background-color: #1b4721;
+      border-color: #2ea043;
+    }
+
+    /* Dark Rouge syntax token palette (GitHub Dark inspired) */
+    html[data-code-theme="dark"] .highlight .c,
+    html[data-code-theme="dark"] .highlight .cm,
+    html[data-code-theme="dark"] .highlight .c1,
+    html[data-code-theme="dark"] .highlight .cs { color: #8b949e; font-style: italic; }
+    html[data-code-theme="dark"] .highlight .k,
+    html[data-code-theme="dark"] .highlight .kn,
+    html[data-code-theme="dark"] .highlight .kp,
+    html[data-code-theme="dark"] .highlight .kd,
+    html[data-code-theme="dark"] .highlight .kr,
+    html[data-code-theme="dark"] .highlight .ow { color: #ff7b72; }
+    html[data-code-theme="dark"] .highlight .o { color: #79c0ff; }
+    html[data-code-theme="dark"] .highlight .p { color: #c9d1d9; }
+    html[data-code-theme="dark"] .highlight .n,
+    html[data-code-theme="dark"] .highlight .py,
+    html[data-code-theme="dark"] .highlight .w,
+    html[data-code-theme="dark"] .highlight .l,
+    html[data-code-theme="dark"] .highlight .g,
+    html[data-code-theme="dark"] .highlight .ld,
+    html[data-code-theme="dark"] .highlight .go,
+    html[data-code-theme="dark"] .highlight .gp,
+    html[data-code-theme="dark"] .highlight .gt { color: #e6edf3; }
+    html[data-code-theme="dark"] .highlight .nx,
+    html[data-code-theme="dark"] .highlight .na,
+    html[data-code-theme="dark"] .highlight .nl { color: #d2a8ff; }
+    html[data-code-theme="dark"] .highlight .nb,
+    html[data-code-theme="dark"] .highlight .bp,
+    html[data-code-theme="dark"] .highlight .nv,
+    html[data-code-theme="dark"] .highlight .vc,
+    html[data-code-theme="dark"] .highlight .vg,
+    html[data-code-theme="dark"] .highlight .vi,
+    html[data-code-theme="dark"] .highlight .nt { color: #79c0ff; }
+    html[data-code-theme="dark"] .highlight .nc,
+    html[data-code-theme="dark"] .highlight .nn,
+    html[data-code-theme="dark"] .highlight .gh,
+    html[data-code-theme="dark"] .highlight .gu { color: #ffa657; }
+    html[data-code-theme="dark"] .highlight .nf,
+    html[data-code-theme="dark"] .highlight .nd { color: #d2a8ff; }
+    html[data-code-theme="dark"] .highlight .kc,
+    html[data-code-theme="dark"] .highlight .no,
+    html[data-code-theme="dark"] .highlight .kt,
+    html[data-code-theme="dark"] .highlight .cp { color: #79c0ff; }
+    html[data-code-theme="dark"] .highlight .ne,
+    html[data-code-theme="dark"] .highlight .gr,
+    html[data-code-theme="dark"] .highlight .err { color: #ffa198; }
+    html[data-code-theme="dark"] .highlight .s,
+    html[data-code-theme="dark"] .highlight .s1,
+    html[data-code-theme="dark"] .highlight .s2,
+    html[data-code-theme="dark"] .highlight .sb,
+    html[data-code-theme="dark"] .highlight .sc,
+    html[data-code-theme="dark"] .highlight .sd,
+    html[data-code-theme="dark"] .highlight .sh,
+    html[data-code-theme="dark"] .highlight .sx,
+    html[data-code-theme="dark"] .highlight .ss { color: #a5d6ff; }
+    html[data-code-theme="dark"] .highlight .se,
+    html[data-code-theme="dark"] .highlight .si { color: #79c0ff; }
+    html[data-code-theme="dark"] .highlight .sr { color: #7ee787; }
+    html[data-code-theme="dark"] .highlight .m,
+    html[data-code-theme="dark"] .highlight .mf,
+    html[data-code-theme="dark"] .highlight .mh,
+    html[data-code-theme="dark"] .highlight .mi,
+    html[data-code-theme="dark"] .highlight .mo,
+    html[data-code-theme="dark"] .highlight .il { color: #79c0ff; }
+    html[data-code-theme="dark"] .highlight .gi { color: #7ee787; }
+    html[data-code-theme="dark"] .highlight .gd { color: #ffa198; }
+    html[data-code-theme="dark"] .highlight .ge { font-style: italic; color: #e6edf3; }
+    html[data-code-theme="dark"] .highlight .gs { font-weight: bold; color: #e6edf3; }
+  </style>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'lpm-code-theme';
+      var copyIcon =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+        '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+        '</svg>';
+      var checkIcon =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<polyline points="20 6 9 17 4 12"></polyline>' +
+        '</svg>';
+      var moonIcon =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' +
+        '</svg>';
+      var sunIcon =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="5"></circle>' +
+        '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+        '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+        '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+        '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+        '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+        '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>' +
+        '</svg>';
+
+      function getCodeTheme() {
+        return document.documentElement.getAttribute('data-code-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function syncThemeControls(theme) {
+        var isDark = theme === 'dark';
+        var headerBtn = document.getElementById('code-theme-header-toggle');
+        if (headerBtn) {
+          headerBtn.setAttribute('aria-pressed', String(isDark));
+          var iconWrap = headerBtn.querySelector('.code-theme-icon');
+          var labelWrap = headerBtn.querySelector('.code-theme-label');
+          if (iconWrap) {
+            iconWrap.innerHTML = isDark ? sunIcon : moonIcon;
+          }
+          if (labelWrap) {
+            labelWrap.textContent = isDark ? 'Light code' : 'Dark code';
+          }
+        }
+
+        document.querySelectorAll('.code-theme-btn').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.setAttribute('title', isDark ? 'Switch code blocks to light theme' : 'Switch code blocks to dark theme');
+          btn.setAttribute('aria-label', isDark ? 'Switch code blocks to light theme' : 'Switch code blocks to dark theme');
+          btn.innerHTML = isDark ? sunIcon : moonIcon;
+        });
+      }
+
+      function setCodeTheme(theme) {
+        document.documentElement.setAttribute('data-code-theme', theme);
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch (e) {}
+        syncThemeControls(theme);
+      }
+
+      function toggleCodeTheme() {
+        setCodeTheme(getCodeTheme() === 'dark' ? 'light' : 'dark');
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            if (!fallbackCopy(text)) {
+              throw new Error('Copy failed');
+            }
+          });
+        }
+        return new Promise(function (resolve, reject) {
+          if (fallbackCopy(text)) {
+            resolve();
+          } else {
+            reject(new Error('Copy failed'));
+          }
+        });
+      }
+
+      function initCodeControls() {
+        var headerBtn = document.getElementById('code-theme-header-toggle');
+        if (headerBtn) {
+          headerBtn.addEventListener('click', toggleCodeTheme);
+        }
+
+        var blocks = document.querySelectorAll('#main-content div.highlighter-rouge');
+        blocks.forEach(function (block) {
+          if (
+            block.classList.contains('language-text') ||
+            block.classList.contains('language-plaintext') ||
+            block.classList.contains('no-copy')
+          ) {
+            return;
+          }
+
+          var codeEl = block.querySelector('pre code');
+          if (!codeEl || block.querySelector('.code-block-actions')) {
+            return;
+          }
+
+          block.classList.add('code-copy-wrapper');
+
+          var actions = document.createElement('div');
+          actions.className = 'code-block-actions';
+
+          var themeBtn = document.createElement('button');
+          themeBtn.type = 'button';
+          themeBtn.className = 'code-theme-btn';
+          themeBtn.addEventListener('click', toggleCodeTheme);
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-code-button';
+          copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+          copyBtn.innerHTML = copyIcon + '<span>Copy</span>';
+
+          copyBtn.addEventListener('click', function () {
+            var codeText = codeEl.textContent.replace(/\n$/, '');
+            copyText(codeText).then(function () {
+              copyBtn.classList.add('copied');
+              copyBtn.innerHTML = checkIcon + '<span>Copied!</span>';
+              setTimeout(function () {
+                copyBtn.classList.remove('copied');
+                copyBtn.innerHTML = copyIcon + '<span>Copy</span>';
+              }, 1800);
+            });
+          });
+
+          actions.appendChild(themeBtn);
+          actions.appendChild(copyBtn);
+          block.insertBefore(actions, block.firstChild);
+        });
+
+        syncThemeControls(getCodeTheme());
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCodeControls);
+      } else {
+        initCodeControls();
+      }
+    })();
+  </script>
 </body>
 </html>

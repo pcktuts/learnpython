@@ -19,9 +19,20 @@ my_dict = {
 
 ## Example 
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/d8de1409ba" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+student = {
+    "name": "Anu",
+    "age": 22,
+    "course": "Python"
+}
+print(student)
+```
+
+Output
+{: .label .label-green }
+```text
+{'name': 'Anu', 'age': 22, 'course': 'Python'}
+```
 
 ## Properties of Dictionary
 
@@ -31,6 +42,21 @@ my_dict = {
 * It can contain any kind of data types(string, int, float, list etc)
 * The type of a dict is `<class 'dict'>`
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/dc79a9d291" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+student = {
+    "name": "Anu",
+    "age": 22,
+    "enrolled": True,
+    "skills": ["Python", "SQL"]
+}
+
+print(student)
+print(type(student))
+```
+
+Output
+{: .label .label-green }
+```text
+{'name': 'Anu', 'age': 22, 'enrolled': True, 'skills': ['Python', 'SQL']}
+<class 'dict'>
+```

@@ -12,12 +12,47 @@ nav_order: 7
 * As comments are like a notes you can write anything you want ie no need to worry about Python syntax inside a comment block.
 
 ## Creating a comment in Python
-<iframe src="https://trinket.io/embed/python3/701775c381" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+# This is a comment
+print("Hello, World!")
+```
+
+Output
+{: .label .label-green }
+```text
+Hello, World!
+```
+
 Comments can be also added after the code like this
-<iframe src="https://trinket.io/embed/python3/d3dc7f5b8f" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+print("Hello, Python!")  # This is an inline comment
+```
+
+Output
+{: .label .label-green }
+```text
+Hello, Python!
+```
+
 ## Multi line comments
 You can use the below syntax to create multi line comments in python. There is tripple quotes as opening and closing. You can use either double quotes or single quotes for this, Both are valid.
-<iframe src="https://trinket.io/embed/python3/7d01862cfa" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+"""
+This is a multi-line comment
+written across more than
+just one line.
+"""
+print("Multi-line comments are ignored by Python")
+```
+
+Output
+{: .label .label-green }
+```text
+Multi-line comments are ignored by Python
+```
 ## How can we avoid writing unecessary comments by meaningful code?
 Bad practice
 {: .label .label-red }

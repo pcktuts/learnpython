@@ -21,9 +21,30 @@ We will learn about the mostly used first `6` operators here.
 
 We can perform normal mathematical operations with python with values and numeric variables.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/dc6dcd5244" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+a = 15
+b = 4
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+print("Division:", a / b)
+print("Floor Division:", a // b)
+print("Modulus:", a % b)
+print("Exponentiation:", a ** b)
+```
+
+Output
+{: .label .label-green }
+```text
+Addition: 19
+Subtraction: 11
+Multiplication: 60
+Division: 3.75
+Floor Division: 3
+Modulus: 3
+Exponentiation: 50625
+```
 
 ## Assignment Operators
 We can assign values to variables using the assignment operator. Some of the commonly used ones are listed below.
@@ -78,9 +99,20 @@ We can combine multiple comparison operators with the below logical operators. L
 
 ### Example
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/bbe60c62f6" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+age = 25
+has_license = True
+
+print(age >= 18 and has_license)
+print(age >= 18 and False)
+```
+
+Output
+{: .label .label-green }
+```text
+True
+False
+```
 
 ## 2. `or` operator
 <br>
@@ -100,9 +132,20 @@ We can combine multiple comparison operators with the below logical operators. L
 
 ### Example
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/6bc87abced" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+is_weekend = False
+is_holiday = True
+
+print(is_weekend or is_holiday)
+print(is_weekend or False)
+```
+
+Output
+{: .label .label-green }
+```text
+True
+False
+```
 
 ## 3. `not` operator
 <br>
@@ -120,9 +163,21 @@ We can combine multiple comparison operators with the below logical operators. L
                
 
 ### Example
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/517252bd73" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+```python
+is_raining = False
+print(not is_raining)
+
+is_logged_in = True
+print(not is_logged_in)
+```
+
+Output
+{: .label .label-green }
+```text
+True
+False
+```
 
 ## Membership Operators
 
@@ -135,7 +190,19 @@ It is used to check if a sequence is present in an object.
 
 ## Example
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/d7b73401b9" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+fruits = ["apple", "banana", "cherry"]
+
+print("banana" in fruits)
+print("mango" not in fruits)
+print("P" in "Python")
+```
+
+Output
+{: .label .label-green }
+```text
+True
+True
+True
+```
 

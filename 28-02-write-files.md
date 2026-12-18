@@ -15,14 +15,35 @@ We can write contents to a file in two ways.
 
 ## Append mode example
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/7b06ce5e0c" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+with open("notes.txt", "a", encoding="utf-8") as file:
+    file.write("Appending a new line!\n")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    print(file.read())
+```
+
+Output
+{: .label .label-green }
+```text
+Appending a new line!
+```
 
 ## Write mode example
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/9d8d8da303" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+
+```python
+with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("Previous content is overwritten.\n")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    print(file.read())
+```
+
+Output
+{: .label .label-green }
+```text
+Previous content is overwritten.
+```
 
 ## Create files
 We can create files using the `open()` function by using different methods.
@@ -34,6 +55,17 @@ We can create files using the `open()` function by using different methods.
 | w           | Write - will create a file if the specified file does not exist     |
 
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/42224f517b" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+try:
+    with open("new_file.txt", "x", encoding="utf-8") as file:
+        file.write("Created with mode 'x'\n")
+    print("File created successfully!")
+except FileExistsError:
+    print("File already exists!")
+```
+
+Output
+{: .label .label-green }
+```text
+File created successfully!
+```

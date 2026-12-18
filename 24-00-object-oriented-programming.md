@@ -34,9 +34,30 @@ We can use/create objects only after creating the class. A class can contain met
 
 Let's see the actual code example below.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/fca693b5fa" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+class Car:
+    def __init__(self, name, color, mileage, fuel):
+        self.name = name
+        self.color = color
+        self.mileage = mileage
+        self.fuel = fuel
+
+    def show_details(self):
+        print(f"{self.name}: {self.color}, {self.mileage} km/l, {self.fuel}")
+
+swift_object = Car("Swift", "blue", 14, "petrol")
+toyota_object = Car("Corolla", "white", 16, "petrol")
+
+swift_object.show_details()
+toyota_object.show_details()
+```
+
+Output
+{: .label .label-green }
+```text
+Swift: blue, 14 km/l, petrol
+Corolla: white, 16 km/l, petrol
+```
 
 ## `__init__()`
 This is a special method inside a class. It is known as a constructor. This method is automatically executed when we create an object. So we can use constructor to initialize values which are required in a class.

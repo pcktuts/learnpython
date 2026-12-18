@@ -11,9 +11,20 @@ A function which calls itself is called as recursion or recursive function. It i
 
 **A recursive function must have some exit condition**
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/979012f40c" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+def factorial(n):
+    if n <= 1:  # Base case (exit condition)
+        return 1
+    return n * factorial(n - 1)
+
+print("Factorial of 5:", factorial(5))
+```
+
+Output
+{: .label .label-green }
+```text
+Factorial of 5: 120
+```
 
 A Real world example
 

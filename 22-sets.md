@@ -14,9 +14,18 @@ Set is a collection which is unorderd and unindexed. Sets are created using curl
 my_set = {'Messi', 'Ronaldo', 'Neymer'}
 ```
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/f3d00dbb8b" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+players = {"Messi", "Ronaldo", "Neymar", "Messi"}
+print(players)  # Duplicate 'Messi' is automatically removed
+print(type(players))
+```
+
+Output (item order may vary because sets are unordered)
+{: .label .label-green }
+```text
+{'Ronaldo', 'Messi', 'Neymar'}
+<class 'set'>
+```
 
 ## Properties of Sets
 * Sets are unorderd.
@@ -29,20 +38,40 @@ my_set = {'Messi', 'Ronaldo', 'Neymer'}
 
 We cannot access items by index or key but we can loop through items.
 
+```python
+players = {"Messi", "Ronaldo", "Neymar"}
+for player in players:
+    print(player)
 
+print("Messi" in players)
+```
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/bc0e136cb5" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+Output (item order may vary)
+{: .label .label-green }
+```text
+Ronaldo
+Messi
+Neymar
+True
+```
 
 
 ## Change items
 
 Once set is created we cannot change it's items but we can add new items.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/b8ca7bd71e" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+players = {"Messi", "Ronaldo"}
+players.add("Neymar")
+players.update(["Mbappe", "Haaland"])
+print(players)
+```
+
+Output (item order may vary)
+{: .label .label-green }
+```text
+{'Messi', 'Ronaldo', 'Neymar', 'Mbappe', 'Haaland'}
+```
 
 
 ## Remove items
@@ -52,10 +81,20 @@ We can one of these two methods to remove items from a set.
 * `remove()` - If the item doesn't exists on set remove will **throw an error**.
 * `discard()` - If the item doesn't exists on set discard will **not raise an error**.
 
+```python
+players = {"Messi", "Ronaldo", "Neymar"}
+players.discard("Unknown")  # Safe: no error if missing
+players.remove("Neymar")
+print(players)
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/884548c048" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+# Calling players.remove("Unknown") would raise KeyError
+```
+
+Output (item order may vary)
+{: .label .label-green }
+```text
+{'Messi', 'Ronaldo'}
+```
 
 
 

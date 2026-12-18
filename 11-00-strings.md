@@ -10,20 +10,65 @@ Strings are sequence of characters surrounded by either single quotation marks `
 You can display a string using pythons inbuilt function called `print()`. In the below code we have used both single quotes and double quotes both are the same.
 
 **Note the output doesn't contain a single quote or double quote.**
-<iframe src="https://trinket.io/embed/python3/f9a5652e6d" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+print('Hello, Python!')
+print("Hello, Python!")
+```
+
+Output
+{: .label .label-green }
+```text
+Hello, Python!
+Hello, Python!
+```
 
 ## What if you want to include the quotes in the output?
 
 You can use double quotes and single quotes interchangably for that. Let's look at the below example.
-<iframe src="https://trinket.io/embed/python3/6b592b835a" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+print("It's a great day to learn Python")
+print('He said, "Python is awesome!"')
+```
+
+Output
+{: .label .label-green }
+```text
+It's a great day to learn Python
+He said, "Python is awesome!"
+```
 
 ## Create a string variable
-<iframe src="https://trinket.io/embed/python3/56fe2d39ae" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+language = "Python"
+print(language)
+```
+
+Output
+{: .label .label-green }
+```text
+Python
+```
 
 ## Multi line strings
 You can also create multi line strings in python and assign it to a variable. Here we can use tripple double quotes `"""` or tripple single quotes `'''` for that. Let's see the example below.
 
-<iframe src="https://trinket.io/embed/python3/56a3d1ef7b" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+```python
+message = """Welcome to Python!
+Strings can span
+multiple lines."""
+print(message)
+```
+
+Output
+{: .label .label-green }
+```text
+Welcome to Python!
+Strings can span
+multiple lines.
+```
 
 ## Individual characters in a string can be accessed via `index`
 ### So what is an index?
@@ -42,10 +87,39 @@ To get the total number of characters in a string you can use Pythons inbuilt me
 ## Points to note here
 * The length of the string `greeting` is `6`
 * So the maximum index value will be `5` since index starts from `0`
-<iframe src="https://trinket.io/embed/python3/69dda96cb2" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+
+```python
+greeting = "Hi lpm"
+print(greeting[0])
+print(greeting[3])
+print(greeting[5])
+print(len(greeting))
+```
+
+Output
+{: .label .label-green }
+```text
+H
+l
+m
+6
+```
 
 If you try to print an index which doesn't exists you will get an error.
 
 error
 {: .label .label-red }
-<iframe src="https://trinket.io/embed/python3/fb296187a0" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+```python
+greeting = "Hi lpm"
+print(greeting[6])
+```
+
+Output
+{: .label .label-red }
+```text
+Traceback (most recent call last):
+  File "main.py", line 2, in <module>
+    print(greeting[6])
+          ~~~~~~~~^^^
+IndexError: string index out of range
+```

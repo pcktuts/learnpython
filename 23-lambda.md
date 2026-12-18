@@ -14,12 +14,37 @@ A lambda is small anonymous function. It can take multiple arguments but can hav
 ```python
 lambda arguments : expression
 ```
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/22ad656c52" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+add = lambda a, b: a + b
+print(add(5, 3))
+
+square = lambda x: x * x
+print(square(4))
+```
+
+Output
+{: .label .label-green }
+```text
+8
+16
+```
 
 The normal functions can return a lambda expression. Which can be executed later when we execute the lambda expression.
 
-<div class="code-example">
-<iframe src="https://trinket.io/embed/python3/1dde4ddada" width="100%" height="356" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
-</div>
+```python
+def make_multiplier(n):
+    return lambda x: x * n
+
+doubler = make_multiplier(2)
+tripler = make_multiplier(3)
+
+print(doubler(10))
+print(tripler(10))
+```
+
+Output
+{: .label .label-green }
+```text
+20
+30
+```
