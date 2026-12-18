@@ -61,20 +61,13 @@ layout: table_wrappers
         <svg viewBox="0 0 24 24" class="icon"><use xlink:href="#svg-menu"></use></svg>
       </a>
     </div>
+    <nav aria-label="Tutorials Mobile" class="tutorial-nav tutorial-nav-mobile">
+      <a href="{{ '/' | relative_url }}" class="tutorial-nav-link{% unless page.collection == 'postgresql' %} active{% endunless %}">Python</a>
+      <a href="{{ '/postgresql/' | relative_url }}" class="tutorial-nav-link{% if page.collection == 'postgresql' %} active{% endif %}">PostgreSQL</a>
+    </nav>
     <nav role="navigation" aria-label="Main" id="site-nav" class="site-nav">
-      {% if site.just_the_docs.collections %}
-        {% assign collections_size = site.just_the_docs.collections | size %}
-        {% for collection_entry in site.just_the_docs.collections %}
-          {% assign collection_key = collection_entry[0] %}
-          {% assign collection_value = collection_entry[1] %}
-          {% assign collection = site[collection_key] %}
-          {% if collection_value.nav_exclude != true %}
-            {% if collections_size > 1 %}
-              <div class="nav-category">{{ collection_value.name }}</div>
-            {% endif %}
-            {% include nav.html pages=collection %}
-          {% endif %}
-        {% endfor %}
+      {% if page.collection == 'postgresql' %}
+        {% include nav.html pages=site.postgresql %}
       {% else %}
         {% include nav.html pages=site.html_pages %}
       {% endif %}
@@ -96,6 +89,10 @@ layout: table_wrappers
         </div>
       {% endif %}
       {% include header_custom.html %}
+      <nav aria-label="Tutorials" class="tutorial-nav tutorial-nav-desktop">
+        <a href="{{ '/' | relative_url }}" class="tutorial-nav-link{% unless page.collection == 'postgresql' %} active{% endunless %}">Python</a>
+        <a href="{{ '/postgresql/' | relative_url }}" class="tutorial-nav-link{% if page.collection == 'postgresql' %} active{% endif %}">PostgreSQL</a>
+      </nav>
       <div class="code-theme-header-wrap">
         <button
           type="button"
@@ -230,6 +227,54 @@ layout: table_wrappers
 
 
   <style>
+    .tutorial-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .tutorial-nav-desktop {
+      padding: 0 0.75rem;
+    }
+
+    .tutorial-nav-mobile {
+      padding: 0.6rem 1rem 0.25rem;
+      border-bottom: 1px solid #eeebee;
+    }
+
+    @media (min-width: 50rem) {
+      .tutorial-nav-mobile {
+        display: none;
+      }
+    }
+
+    .tutorial-nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.72rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #5c5962;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tutorial-nav-link:hover {
+      color: #27262b;
+      background-color: #f5f6fa;
+    }
+
+    .tutorial-nav-link.active {
+      color: #7253ed;
+      background-color: rgba(114, 83, 237, 0.08);
+      border-color: rgba(114, 83, 237, 0.28);
+      font-weight: 600;
+    }
+
     .code-theme-header-wrap {
       display: flex;
       align-items: center;

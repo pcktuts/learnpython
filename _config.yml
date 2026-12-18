@@ -18,10 +18,10 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: LPM - Python Tutorials
+title: LPM Tutorials
 email: pcktuts@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
- This tutorials serves as the study material for the students who learns Python from our online class.
+  Beginner-friendly study material for Python and PostgreSQL tutorials from our online class.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: jekyllrb
@@ -31,6 +31,16 @@ github_username:  jekyll
 theme: just-the-docs
 plugins:
   - jekyll-feed
+
+collections:
+  postgresql:
+    output: true
+    permalink: /postgresql/:path/
+
+just_the_docs:
+  collections:
+    postgresql:
+      name: PostgreSQL
 
 # Exclude from processing.
 # The following items will not be processed, by default.
