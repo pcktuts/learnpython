@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" role="img" aria-labelledby="title desc">
+  <title id="title">How students and departments tables join on dept_id</title>
+  <desc id="desc">Diagram showing rows in students matching rows in departments by dept_id, with Kiran Raj having NULL dept_id and Mechanical having no students.</desc>
+  <rect width="700" height="220" rx="10" fill="#f8f9fc" stroke="#e1e4eb"/>
+
+  <!-- Left Table: students -->
+  <g transform="translate(20, 18)">
+    <rect width="270" height="184" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="270" height="30" rx="8" fill="#334155"/>
+    <rect y="20" width="270" height="10" fill="#334155"/>
+    <text x="135" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">students (Left Table)</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1e293b">
+      <text x="14" y="52">Anu Menon   | dept_id = 1</text>
+      <text x="14" y="75">Rahul Nair  | dept_id = 1</text>
+      <text x="14" y="98">Meera Das   | dept_id = 2</text>
+      <text x="14" y="121">Arjun Kumar | dept_id = 3</text>
+      <text x="14" y="144">Diya Thomas | dept_id = 1</text>
+      <rect x="6" y="153" width="258" height="22" rx="4" fill="#fef3c7"/>
+      <text x="14" y="168" fill="#92400e">Kiran Raj   | dept_id = NULL</text>
+    </g>
+  </g>
+
+  <!-- Right Table: departments -->
+  <g transform="translate(410, 18)">
+    <rect width="270" height="148" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="270" height="30" rx="8" fill="#7253ed"/>
+    <rect y="20" width="270" height="10" fill="#7253ed"/>
+    <text x="135" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">departments (Right Table)</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1e293b">
+      <text x="14" y="52">1 | Computer Science</text>
+      <text x="14" y="77">2 | Electronics</text>
+      <text x="14" y="102">3 | Mathematics</text>
+      <rect x="6" y="112" width="258" height="24" rx="4" fill="#fef3c7"/>
+      <text x="14" y="128" fill="#92400e">4 | Mechanical (no students)</text>
+    </g>
+  </g>
+
+  <!-- Matching Lines -->
+  <g stroke="#7253ed" stroke-width="1.8" fill="none" stroke-linecap="round">
+    <path d="M 290 66 C 350 66, 350 66, 410 66"/>
+    <path d="M 290 89 C 350 89, 350 66, 410 66"/>
+    <path d="M 290 158 C 355 158, 355 66, 410 66"/>
+    <path d="M 290 112 C 350 112, 350 91, 410 91"/>
+    <path d="M 290 135 C 350 135, 350 116, 410 116"/>
+  </g>
+
+  <text x="350" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Matched on students.dept_id = departments.dept_id</text>
+</svg>

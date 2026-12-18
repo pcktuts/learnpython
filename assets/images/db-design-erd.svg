@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" role="img" aria-labelledby="title desc">
+  <title id="title">Online Store ER Diagram</title>
+  <desc id="desc">Entity Relationship Diagram showing customers, orders, order_items, and products with primary keys, foreign keys, and 1-to-many relationships.</desc>
+  <rect width="780" height="330" rx="10" fill="#f8f9fc" stroke="#e1e4eb"/>
+
+  <!-- customers -->
+  <g transform="translate(24, 24)">
+    <rect width="210" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="210" height="28" rx="8" fill="#334155"/>
+    <rect y="18" width="210" height="10" fill="#334155"/>
+    <text x="105" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">customers</text>
+    <g font-family="ui-monospace, monospace" font-size="12">
+      <text x="12" y="50" font-weight="700" fill="#7253ed">PK customer_id</text>
+      <text x="12" y="72" fill="#334155">   full_name</text>
+      <text x="12" y="94" fill="#334155">   email (UNIQUE)</text>
+      <text x="12" y="114" fill="#334155">   created_at</text>
+    </g>
+  </g>
+
+  <!-- orders -->
+  <g transform="translate(24, 188)">
+    <rect width="210" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="210" height="28" rx="8" fill="#334155"/>
+    <rect y="18" width="210" height="10" fill="#334155"/>
+    <text x="105" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">orders</text>
+    <g font-family="ui-monospace, monospace" font-size="12">
+      <text x="12" y="50" font-weight="700" fill="#7253ed">PK order_id</text>
+      <text x="12" y="72" font-weight="700" fill="#0369a1">FK customer_id</text>
+      <text x="12" y="94" fill="#334155">   order_date</text>
+      <text x="12" y="112" fill="#334155">   status</text>
+    </g>
+  </g>
+
+  <!-- order_items (bridge table) -->
+  <g transform="translate(290, 176)">
+    <rect width="215" height="130" rx="8" fill="#ffffff" stroke="#7253ed" stroke-width="1.6"/>
+    <rect width="215" height="28" rx="8" fill="#7253ed"/>
+    <rect y="18" width="215" height="10" fill="#7253ed"/>
+    <text x="107" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">order_items (Bridge)</text>
+    <g font-family="ui-monospace, monospace" font-size="12">
+      <text x="12" y="50" font-weight="700" fill="#7253ed">PK item_id</text>
+      <text x="12" y="72" font-weight="700" fill="#0369a1">FK order_id</text>
+      <text x="12" y="94" font-weight="700" fill="#0369a1">FK product_id</text>
+      <text x="12" y="116" fill="#334155">   quantity, unit_price</text>
+    </g>
+  </g>
+
+  <!-- products -->
+  <g transform="translate(556, 188)">
+    <rect width="200" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="200" height="28" rx="8" fill="#334155"/>
+    <rect y="18" width="200" height="10" fill="#334155"/>
+    <text x="100" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">products</text>
+    <g font-family="ui-monospace, monospace" font-size="12">
+      <text x="12" y="50" font-weight="700" fill="#7253ed">PK product_id</text>
+      <text x="12" y="72" fill="#334155">   product_name</text>
+      <text x="12" y="94" fill="#334155">   price (CHECK &gt; 0)</text>
+      <text x="12" y="112" fill="#334155">   stock_qty</text>
+    </g>
+  </g>
+
+  <!-- Relationship lines & cardinality labels -->
+  <!-- customers 1 -> N orders -->
+  <line x1="129" y1="146" x2="129" y2="188" stroke="#0369a1" stroke-width="2"/>
+  <text x="137" y="162" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">1</text>
+  <text x="137" y="181" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">N</text>
+
+  <!-- orders 1 -> N order_items -->
+  <line x1="234" y1="244" x2="290" y2="244" stroke="#0369a1" stroke-width="2"/>
+  <text x="241" y="238" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">1</text>
+  <text x="275" y="238" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">N</text>
+
+  <!-- products 1 -> N order_items -->
+  <line x1="556" y1="264" x2="505" y2="264" stroke="#0369a1" stroke-width="2"/>
+  <text x="543" y="258" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">1</text>
+  <text x="512" y="258" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">N</text>
+
+  <!-- Callout note -->
+  <g transform="translate(290, 24)">
+    <rect width="466" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="16" y="26" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#27262b">Key Relationships</text>
+    <text x="16" y="50" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• One customer can place many orders (1:N)</text>
+    <text x="16" y="72" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• Orders and products have a Many-to-Many (M:N) relationship</text>
+    <text x="16" y="94" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• order_items splits M:N into two clean 1:N links with quantity &amp; price</text>
+  </g>
+</svg>

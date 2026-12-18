@@ -623,6 +623,11 @@ layout: table_wrappers
       }
 
       function initCodeControls() {
+        var yearEl = document.getElementById('copyright-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
         var headerBtn = document.getElementById('code-theme-header-toggle');
         if (headerBtn) {
           headerBtn.addEventListener('click', toggleCodeTheme);

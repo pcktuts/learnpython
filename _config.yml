@@ -61,4 +61,4 @@ just_the_docs:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
-footer_content: "Copyright &copy; 2020-2021 Learn Programming Malayalam."
+# Footer copyright is rendered dynamically in _includes/footer_custom.html

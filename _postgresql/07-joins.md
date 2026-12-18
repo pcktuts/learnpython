@@ -11,6 +11,10 @@ In a normalized database, related data lives in separate tables (`students` has 
 
 ## Visual Summary of Join Types
 
+![SQL Join Types Overview: INNER, LEFT, RIGHT, and FULL OUTER JOIN]({{ '/assets/images/joins-overview.svg' | relative_url }})
+
+![How students and departments rows match on dept_id]({{ '/assets/images/joins-table-mapping.svg' | relative_url }})
+
 | Join Type | Returns |
 |:----------|:--------|
 | `INNER JOIN` | Only rows that match in **both** tables |
@@ -142,6 +146,8 @@ Output
 ## 4. Joining Multiple Tables
 
 Join `enrollments` with both `students` and `courses` to see who is enrolled in which course and their grade:
+
+![Multi-table join path from students through enrollments to courses]({{ '/assets/images/joins-multi-table.svg' | relative_url }})
 
 ```sql
 SELECT

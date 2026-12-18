@@ -2,7 +2,7 @@
 layout: page
 title: Practice Problems
 permalink: /postgresql/practice-problems/
-nav_order: 9
+nav_order: 10
 ---
 
 # Practice Problems (`college_db`)

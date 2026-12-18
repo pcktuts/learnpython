@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 165" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-table Join Path</title>
+  <desc id="desc">enrollments connects students (via student_id) and courses (via course_id).</desc>
+  <rect width="740" height="165" rx="10" fill="#f8f9fc" stroke="#e1e4eb"/>
+
+  <!-- students -->
+  <g transform="translate(20, 26)">
+    <rect width="190" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="190" height="28" rx="8" fill="#334155"/>
+    <rect y="18" width="190" height="10" fill="#334155"/>
+    <text x="95" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">students</text>
+    <text x="14" y="50" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#7253ed">PK student_id</text>
+    <text x="14" y="72" font-family="ui-monospace, monospace" font-size="12" fill="#334155">   full_name</text>
+    <text x="14" y="94" font-family="ui-monospace, monospace" font-size="12" fill="#334155">   email</text>
+  </g>
+
+  <!-- enrollments -->
+  <g transform="translate(275, 20)">
+    <rect width="190" height="124" rx="8" fill="#ffffff" stroke="#7253ed" stroke-width="1.5"/>
+    <rect width="190" height="28" rx="8" fill="#7253ed"/>
+    <rect y="18" width="190" height="10" fill="#7253ed"/>
+    <text x="95" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">enrollments</text>
+    <text x="14" y="50" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#7253ed">PK enrollment_id</text>
+    <text x="14" y="72" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0369a1">FK student_id</text>
+    <text x="14" y="94" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0369a1">FK course_id</text>
+    <text x="14" y="114" font-family="ui-monospace, monospace" font-size="12" fill="#334155">   grade</text>
+  </g>
+
+  <!-- courses -->
+  <g transform="translate(530, 26)">
+    <rect width="190" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="190" height="28" rx="8" fill="#334155"/>
+    <rect y="18" width="190" height="10" fill="#334155"/>
+    <text x="95" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">courses</text>
+    <text x="14" y="50" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#7253ed">PK course_id</text>
+    <text x="14" y="72" font-family="ui-monospace, monospace" font-size="12" fill="#334155">   course_name</text>
+    <text x="14" y="94" font-family="ui-monospace, monospace" font-size="12" fill="#334155">   credits</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#0369a1" stroke-width="2" fill="none">
+    <path d="M 210 76 L 275 90"/>
+    <path d="M 465 110 L 530 76"/>
+  </g>
+</svg>

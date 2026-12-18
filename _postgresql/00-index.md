@@ -18,8 +18,9 @@ Welcome to the **Learn Programming Malayalam (LPM) — PostgreSQL Tutorial**. Th
 | **Day 3** | Creating & Seeding a Sample Database (`college_db`) for local practice |
 | **Day 4** | CRUD Operations (`INSERT`, `SELECT`, `UPDATE`, `DELETE`), Filtering (`WHERE`, `ILIKE`, `IN`, `BETWEEN`), Sorting & Pagination |
 | **Day 5** | Aggregate Functions (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), `GROUP BY`, `HAVING` |
-| **Day 6** | Joins (`INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER JOIN`, multi-table joins) |
-| **Day 7** | Practice Problems on `college_db` |
+| **Day 6** | Joins (`INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER JOIN`), Nested Queries (Subqueries & `WITH`) |
+| **Day 7** | Practice Problems on `college_db` & Database Design (Requirement to Schema) |
+| **Bonus** | Transactions (`BEGIN`/`COMMIT`/`ROLLBACK`), Indexes (`CREATE INDEX`), PostgreSQL with Python (`psycopg`), and SQL Injection |
 
 ## How to Practice
 1. Install PostgreSQL and pgAdmin 4 using the [Install PostgreSQL & pgAdmin]({{ '/postgresql/install-postgres-pgadmin/' | relative_url }}) guide.
