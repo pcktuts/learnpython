@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" role="img" aria-labelledby="t d">
+  <title id="t">Monolith vs Modular Monolith vs Microservices</title>
+  <desc id="d">Side-by-side architecture comparison of tangled monolith, clean modular monolith with single database, and independently deployed microservices each with its own database, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="490" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Architecture Evolution: Monolith → Modular Monolith → Microservices</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Most teams should START with a Modular Monolith and split into Microservices only when team/scale demands it</text>
+
+  <!-- 1. Tangled Monolith -->
+  <g transform="translate(36, 98)" filter="url(#sh)">
+    <rect width="310" height="314" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
+    <rect width="310" height="36" rx="14" fill="#e11d48"/><rect y="22" width="310" height="14" fill="#e11d48"/>
+    <text x="155" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">1. Big Ball of Mud</text>
+    <rect x="28" y="58" width="254" height="150" rx="12" fill="#fff" stroke="#fda4af"/>
+    <!-- Tangled spaghetti lines -->
+    <path d="M68,94 Q155,148 242,96 M70,164 Q155,80 240,168 M112,86 L204,180 M204,88 L108,180" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <circle cx="80" cy="96" r="24" fill="#ffe4e6"/><text x="80" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9f1239">Users</text>
+    <circle cx="230" cy="96" r="24" fill="#ffe4e6"/><text x="230" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9f1239">Jobs</text>
+    <circle cx="155" cy="170" r="26" fill="#ffe4e6"/><text x="155" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9f1239">Apply</text>
+    <rect x="78" y="226" width="154" height="34" rx="8" fill="#334155"/>
+    <text x="155" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fff">Single Shared DB</text>
+    <text x="155" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#be123c">Everything imports everything!</text>
+  </g>
+
+  <!-- 2. Modular Monolith (Recommended!) -->
+  <g transform="translate(384, 98)" filter="url(#sh)">
+    <rect width="346" height="314" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+    <rect width="346" height="36" rx="14" fill="#16a34a"/><rect y="22" width="346" height="14" fill="#16a34a"/>
+    <text x="173" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">2. Modular Monolith ★ Start Here</text>
+    <rect x="20" y="58" width="306" height="150" rx="12" fill="#fff" stroke="#86efac"/>
+    <!-- 3 neat isolated modules -->
+    <rect x="34" y="74" width="84" height="118" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="76" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">auth/</text>
+    <text x="76" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">router</text>
+    <text x="76" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">service</text>
+    <text x="76" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">repo</text>
+
+    <rect x="131" y="74" width="84" height="118" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="173" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">jobs/</text>
+    <text x="173" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">router</text>
+    <text x="173" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">service</text>
+    <text x="173" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">repo</text>
+
+    <rect x="228" y="74" width="84" height="118" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="270" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">apps/</text>
+    <text x="270" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">router</text>
+    <text x="270" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">service</text>
+    <text x="270" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#166534">repo</text>
+
+    <rect x="76" y="226" width="194" height="34" rx="8" fill="#334155"/>
+    <text x="173" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fff">Single Postgres (ACID Joins!)</text>
+    <text x="173" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#15803d">1 deploy · Easy debug · Clear boundaries</text>
+  </g>
+
+  <!-- 3. Microservices -->
+  <g transform="translate(768, 98)" filter="url(#sh)">
+    <rect width="316" height="314" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+    <rect width="316" height="36" rx="14" fill="#4f46e5"/><rect y="22" width="316" height="14" fill="#4f46e5"/>
+    <text x="158" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">3. Microservices (Large Teams)</text>
+
+    <!-- 3 separate services + own DBs -->
+    <g transform="translate(20, 60)">
+      <rect width="84" height="72" rx="8" fill="#fff" stroke="#6366f1"/>
+      <text x="42" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#312e81">Auth Svc</text>
+      <text x="42" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748b">FastAPI</text>
+      <rect y="82" width="84" height="28" rx="6" fill="#334155"/><text x="42" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Auth DB</text>
+    </g>
+    <g transform="translate(116, 60)">
+      <rect width="84" height="72" rx="8" fill="#fff" stroke="#6366f1"/>
+      <text x="42" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#312e81">Jobs Svc</text>
+      <text x="42" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748b">Go / Node</text>
+      <rect y="82" width="84" height="28" rx="6" fill="#334155"/><text x="42" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Jobs DB</text>
+    </g>
+    <g transform="translate(212, 60)">
+      <rect width="84" height="72" rx="8" fill="#fff" stroke="#6366f1"/>
+      <text x="42" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#312e81">Notify Svc</text>
+      <text x="42" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748b">Python</text>
+      <rect y="82" width="84" height="28" rx="6" fill="#334155"/><text x="42" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Notify DB</text>
+    </g>
+
+    <!-- Event bus bar -->
+    <rect x="20" y="198" width="276" height="34" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="158" y="219" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#c2410c">HTTP / RabbitMQ / Kafka Bus</text>
+    <text x="158" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#312e81">Independent deploy &amp; scale</text>
+    <text x="158" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">High ops, network &amp; DevOps cost</text>
+  </g>
+
+  <rect width="1120" height="490" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 456)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

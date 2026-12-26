@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">Layered Backend Design Patterns</title>
+  <desc id="d">Diagram comparing tangled monolithic route handler against clean layered Router, Service, Repository, and Adapter/Strategy architecture, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Backend Design Patterns: Tangled Code vs Clean Layers</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Separate HTTP, business rules, data access, and external vendors so every piece is testable &amp; replaceable</text>
+
+  <!-- BAD SIDE -->
+  <g transform="translate(36, 98)" filter="url(#sh)">
+    <rect width="318" height="292" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.8"/>
+    <rect width="318" height="36" rx="14" fill="#e11d48"/><rect y="22" width="318" height="14" fill="#e11d48"/>
+    <text x="159" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">✕ BAD: Everything in One Route</text>
+    <rect x="20" y="58" width="278" height="214" rx="10" fill="#fff" stroke="#fda4af"/>
+    <text x="34" y="88" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9f1239">@app.post("/checkout")</text>
+    <text x="34" y="114" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• HTTP parsing &amp; status codes</text>
+    <text x="34" y="138" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• 10 if/elif discount branches</text>
+    <text x="34" y="162" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• Direct SQLAlchemy/SQL queries</text>
+    <text x="34" y="186" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• Hardcoded Stripe API calls</text>
+    <text x="34" y="210" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• Inline Twilio SMS formatting</text>
+    <rect x="34" y="228" width="250" height="28" rx="6" fill="#ffe4e6"/>
+    <text x="159" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#be123c">Hard to test · Risky to edit · Can't reuse</text>
+  </g>
+
+  <!-- GOOD SIDE -->
+  <g transform="translate(384, 98)" filter="url(#sh)">
+    <rect width="700" height="292" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+    <rect width="700" height="36" rx="14" fill="#16a34a"/><rect y="22" width="700" height="14" fill="#16a34a"/>
+    <text x="350" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">✓ GOOD: Clean Patterns (Injected via Depends)</text>
+
+    <!-- Layer 1: Router -->
+    <rect x="24" y="64" width="142" height="156" rx="10" fill="#fff" stroke="#6366f1" stroke-width="1.6"/>
+    <text x="95" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#312e81">Router</text>
+    <text x="95" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">Thin HTTP layer</text>
+    <text x="95" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Pydantic in/out</text>
+    <text x="95" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Status codes</text>
+    <text x="95" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Auth / Depends</text>
+
+    <line x1="166" y1="142" x2="196" y2="142" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#ab)"/>
+
+    <!-- Layer 2: Service + Strategy -->
+    <rect x="204" y="64" width="186" height="156" rx="10" fill="#fff" stroke="#6366f1" stroke-width="1.6"/>
+    <text x="297" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#312e81">Service Layer</text>
+    <text x="297" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">Pure business logic</text>
+    <rect x="218" y="130" width="158" height="32" rx="6" fill="#eef2ff"/>
+    <text x="297" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">Strategy: Discounts</text>
+    <rect x="218" y="172" width="158" height="32" rx="6" fill="#eef2ff"/>
+    <text x="297" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">Factory: Gateways</text>
+
+    <line x1="390" y1="112" x2="432" y2="104" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#ab)"/>
+    <line x1="390" y1="176" x2="432" y2="188" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#ab)"/>
+
+    <!-- Layer 3a: Repository -->
+    <rect x="440" y="64" width="236" height="72" rx="10" fill="#fff" stroke="#0d9488" stroke-width="1.6"/>
+    <text x="558" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">Repository Pattern</text>
+    <text x="558" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Swap Postgres ↔ InMemory in tests!</text>
+
+    <!-- Layer 3b: Adapter -->
+    <rect x="440" y="152" width="236" height="72" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="558" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#b45309">Adapter Pattern</text>
+    <text x="558" y="204" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Swap Twilio ↔ AWS SNS in 1 line!</text>
+
+    <rect x="24" y="240" width="652" height="32" rx="7" fill="#dcfce7"/>
+    <text x="350" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Easy unit tests · Zero vendor lock-in · Open for extension without breaking existing code</text>
+  </g>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 428)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

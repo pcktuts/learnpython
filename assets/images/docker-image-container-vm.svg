@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" role="img" aria-labelledby="t d">
+  <title id="t">Containers vs Virtual Machines &amp; Image vs Container</title>
+  <desc id="d">Diagram comparing heavy Virtual Machines with separate Guest OS against lightweight Docker containers sharing Host OS kernel, plus Image to Container blueprint analogy, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#0284c7"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="480" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Docker Core Concepts: VMs vs Containers &amp; Image vs Container</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Containers share the host OS kernel — making them 10× smaller and booting in milliseconds instead of minutes</text>
+
+  <!-- LEFT: VMs -->
+  <g transform="translate(36, 98)" filter="url(#sh)">
+    <rect width="318" height="316" rx="14" fill="#fff" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect width="318" height="36" rx="14" fill="#d97706"/><rect y="22" width="318" height="14" fill="#d97706"/>
+    <text x="159" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">Virtual Machines (Heavy)</text>
+    <!-- 2 VMs -->
+    <rect x="20" y="54" width="132" height="144" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+    <rect x="30" y="66" width="112" height="34" rx="5" fill="#4f46e5"/><text x="86" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">FastAPI App</text>
+    <rect x="30" y="108" width="112" height="30" rx="5" fill="#94a3b8"/><text x="86" y="127" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#fff">Libs / Python</text>
+    <rect x="30" y="146" width="112" height="42" rx="5" fill="#dc2626"/><text x="86" y="171" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#fff">Full Guest OS (GBs)</text>
+
+    <rect x="166" y="54" width="132" height="144" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+    <rect x="176" y="66" width="112" height="34" rx="5" fill="#0d9488"/><text x="232" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">Postgres DB</text>
+    <rect x="176" y="108" width="112" height="30" rx="5" fill="#94a3b8"/><text x="232" y="127" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#fff">Libs / Bins</text>
+    <rect x="176" y="146" width="112" height="42" rx="5" fill="#dc2626"/><text x="232" y="171" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#fff">Full Guest OS (GBs)</text>
+
+    <rect x="20" y="210" width="278" height="30" rx="6" fill="#64748b"/><text x="159" y="229" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">Hypervisor</text>
+    <rect x="20" y="246" width="278" height="28" rx="6" fill="#334155"/><text x="159" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#fff">Host OS + Hardware</text>
+    <text x="159" y="298" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#b45309">GBs per VM · Boots in minutes</text>
+  </g>
+
+  <!-- MIDDLE: Containers -->
+  <g transform="translate(382, 98)" filter="url(#sh)">
+    <rect width="318" height="316" rx="14" fill="#fff" stroke="#0284c7" stroke-width="2.2"/>
+    <rect width="318" height="36" rx="14" fill="#0284c7"/><rect y="22" width="318" height="14" fill="#0284c7"/>
+    <text x="159" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">Docker Containers (Lightweight)</text>
+    <!-- 2 Containers (NO Guest OS!) -->
+    <rect x="20" y="64" width="132" height="106" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="30" y="78" width="112" height="38" rx="5" fill="#4f46e5"/><text x="86" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">FastAPI App</text>
+    <rect x="30" y="124" width="112" height="32" rx="5" fill="#64748b"/><text x="86" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#fff">Libs / Python</text>
+
+    <rect x="166" y="64" width="132" height="106" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+    <rect x="176" y="78" width="112" height="38" rx="5" fill="#0d9488"/><text x="232" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">Postgres DB</text>
+    <rect x="176" y="124" width="112" height="32" rx="5" fill="#64748b"/><text x="232" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#fff">Libs / Bins</text>
+
+    <rect x="20" y="182" width="278" height="36" rx="6" fill="#0284c7"/><text x="159" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">Docker Engine</text>
+    <rect x="20" y="226" width="278" height="48" rx="6" fill="#1e293b"/>
+    <text x="159" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">Shared Host OS Kernel</text>
+    <text x="159" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1">+ Physical Hardware</text>
+    <text x="159" y="298" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1">MBs per container · Boots in &lt;1 sec!</text>
+  </g>
+
+  <!-- RIGHT: Dockerfile -> Image -> Container -->
+  <g transform="translate(728, 98)" filter="url(#sh)">
+    <rect width="356" height="316" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+    <rect width="356" height="36" rx="14" fill="#4f46e5"/><rect y="22" width="356" height="14" fill="#4f46e5"/>
+    <text x="178" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">OOP Analogy: Class vs Object</text>
+
+    <rect x="28" y="58" width="300" height="58" rx="9" fill="#fff" stroke="#6366f1"/>
+    <text x="48" y="83" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#312e81">1. Dockerfile</text>
+    <text x="48" y="102" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Recipe (text instructions to build image)</text>
+
+    <line x1="178" y1="116" x2="178" y2="140" stroke="#0284c7" stroke-width="2.5" marker-end="url(#ab)"/>
+    <text x="234" y="132" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0284c7">docker build</text>
+
+    <rect x="28" y="146" width="300" height="58" rx="9" fill="#fff" stroke="#0284c7"/>
+    <text x="48" y="171" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0369a1">2. Image (Read-only)</text>
+    <text x="48" y="190" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Blueprint / Class (stored on Docker Hub)</text>
+
+    <line x1="178" y1="204" x2="178" y2="228" stroke="#0284c7" stroke-width="2.5" marker-end="url(#ab)"/>
+    <text x="234" y="220" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0284c7">docker run</text>
+
+    <rect x="28" y="234" width="300" height="58" rx="9" fill="#dcfce7" stroke="#22c55e" stroke-width="1.6"/>
+    <text x="48" y="259" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#14532d">3. Container(s) (Running)</text>
+    <text x="48" y="278" font-family="system-ui, sans-serif" font-size="11" fill="#166534">Live instance / Object (run 1 or 10 copies!)</text>
+  </g>
+
+  <rect width="1120" height="480" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 448)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="t d">
+  <title id="t">What Is a Port Number? (Building &amp; Apartment Analogy)</title>
+  <desc id="d">Illustration comparing a server IP address to a building and port numbers 80, 443, 5173, 8000, and 5432 to apartment doors, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="arr-i" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#475569"/>
+    </marker>
+    <filter id="sh" x="-6%" y="-6%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">What Is a Port Number? (Building &amp; Apartment Analogy)</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">IP Address = The Building (one computer)  ·  Port Number (0–65535) = The Door (which running app receives the request)</text>
+
+  <!-- Building -->
+  <g transform="translate(64, 96)" filter="url(#sh)">
+    <!-- Roof -->
+    <polygon points="0,34 320,0 640,34" fill="#334155"/>
+    <rect x="190" y="10" width="260" height="28" rx="14" fill="#4f46e5"/>
+    <text x="320" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#ffffff">Server / Laptop · 127.0.0.1</text>
+
+    <!-- Building Body -->
+    <rect y="34" width="640" height="378" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <!-- Floor 1: Port 80 HTTP -->
+    <g transform="translate(26, 54)">
+      <rect width="588" height="58" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+      <rect x="14" y="11" width="116" height="36" rx="6" fill="#d97706"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="#ffffff">Port 80</text>
+      <text x="150" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#78350f">HTTP — Plain Text Web (Unencrypted)</text>
+      <text x="150" y="45" font-family="system-ui, sans-serif" font-size="11.5" fill="#92400e">Browser hides :80 automatically · Redirect to HTTPS in production</text>
+      <text x="564" y="35" text-anchor="end" font-family="system-ui, sans-serif" font-size="18">🔓</text>
+    </g>
+
+    <!-- Floor 2: Port 443 HTTPS -->
+    <g transform="translate(26, 124)">
+      <rect width="588" height="58" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+      <rect x="14" y="11" width="116" height="36" rx="6" fill="#16a34a"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="#ffffff">Port 443</text>
+      <text x="150" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">HTTPS — Encrypted TLS / SSL Web</text>
+      <text x="150" y="45" font-family="system-ui, sans-serif" font-size="11.5" fill="#166534">Safe for logins &amp; JWT tokens · Free via Let's Encrypt</text>
+      <text x="564" y="35" text-anchor="end" font-family="system-ui, sans-serif" font-size="18">🔒</text>
+    </g>
+
+    <!-- Floor 3: Port 5173 React -->
+    <g transform="translate(26, 194)">
+      <rect width="588" height="58" rx="8" fill="#e0f2fe" stroke="#38bdf8"/>
+      <rect x="14" y="11" width="116" height="36" rx="6" fill="#0284c7"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="#ffffff">Port 5173</text>
+      <text x="150" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0c4a6e">React / Vite Dev Server</text>
+      <text x="150" y="45" font-family="system-ui, sans-serif" font-size="11.5" fill="#075985">Started by: npm run dev  (hot reload while coding)</text>
+    </g>
+
+    <!-- Floor 4: Port 8000 FastAPI -->
+    <g transform="translate(26, 264)">
+      <rect width="588" height="58" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+      <rect x="14" y="11" width="116" height="36" rx="6" fill="#4f46e5"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="#ffffff">Port 8000</text>
+      <text x="150" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#312e81">FastAPI Backend Server</text>
+      <text x="150" y="45" font-family="system-ui, sans-serif" font-size="11.5" fill="#3730a3">Started by: fastapi dev app/main.py  (/docs at :8000/docs)</text>
+    </g>
+
+    <!-- Floor 5: Port 5432 PostgreSQL -->
+    <g transform="translate(26, 334)">
+      <rect width="588" height="58" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+      <rect x="14" y="11" width="116" height="36" rx="6" fill="#334155"/>
+      <text x="72" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="#ffffff">Port 5432</text>
+      <text x="150" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">PostgreSQL Database</text>
+      <text x="150" y="45" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Keep private in production — never expose publicly!</text>
+    </g>
+  </g>
+
+  <!-- Incoming Arrows & Labels (Right) -->
+  <g font-family="system-ui, sans-serif">
+    <line x1="776" y1="179" x2="708" y2="179" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-i)"/>
+    <rect x="784" y="159" width="272" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="798" y="177" font-size="11.5" font-weight="700" fill="#92400e">http://example.com</text>
+    <text x="798" y="191" font-size="10.5" fill="#64748b">Default port 80 (hidden)</text>
+
+    <line x1="776" y1="249" x2="708" y2="249" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr-i)"/>
+    <rect x="784" y="229" width="272" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="798" y="247" font-size="11.5" font-weight="700" fill="#15803d">https://hiretrack.app</text>
+    <text x="798" y="261" font-size="10.5" fill="#64748b">Default port 443 (hidden)</text>
+
+    <line x1="776" y1="319" x2="708" y2="319" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-i)"/>
+    <rect x="784" y="299" width="272" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="798" y="317" font-size="11.5" font-weight="700" fill="#0369a1">http://localhost:5173</text>
+    <text x="798" y="331" font-size="10.5" fill="#64748b">Frontend dev preview</text>
+
+    <line x1="776" y1="389" x2="708" y2="389" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-i)"/>
+    <rect x="784" y="369" width="272" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="798" y="387" font-size="11.5" font-weight="700" fill="#4338ca">http://127.0.0.1:8000/docs</text>
+    <text x="798" y="401" font-size="10.5" fill="#64748b">API calls &amp; Swagger UI</text>
+
+    <line x1="776" y1="459" x2="708" y2="459" stroke="#334155" stroke-width="2.5" marker-end="url(#arr-i)"/>
+    <rect x="784" y="439" width="272" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="798" y="457" font-size="11.5" font-weight="700" fill="#0f172a">Backend → localhost:5432</text>
+    <text x="798" y="471" font-size="10.5" fill="#64748b">SQLAlchemy / psycopg connection</text>
+  </g>
+
+  <!-- Watermark -->
+  <rect width="1120" height="560" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 524)">
+    <rect width="208" height="24" rx="12" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="16" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>

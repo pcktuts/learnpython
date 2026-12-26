@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">API Versioning — v1 &amp; v2 Coexisting Safely</title>
+  <desc id="d">Diagram showing old mobile clients hitting /api/v1/users with deprecation headers while new web/mobile clients hit /api/v2/users, both sharing one service layer, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#d97706"/></marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#16a34a"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">API Versioning — Evolving Without Breaking Existing Clients</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Keep v1 stable with Deprecation/Sunset headers while shipping breaking changes cleanly in v2</text>
+
+  <!-- Old Mobile Client -->
+  <g transform="translate(36, 118)" filter="url(#sh)">
+    <rect width="232" height="104" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="116" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#92400e">Old Mobile App (2025)</text>
+    <text x="116" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#b45309">GET /api/v1/users/1</text>
+    <text x="116" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">Expects: {"name": "Anu Menon"}</text>
+  </g>
+
+  <!-- New Client -->
+  <g transform="translate(36, 250)" filter="url(#sh)">
+    <rect width="232" height="104" rx="12" fill="#fff" stroke="#22c55e" stroke-width="1.6"/>
+    <text x="116" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">New Web / App (2026)</text>
+    <text x="116" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#15803d">GET /api/v2/users/1</text>
+    <text x="116" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#64748b">Expects: first_name, last_name</text>
+  </g>
+
+  <!-- Routers -->
+  <g transform="translate(352, 118)" filter="url(#sh)">
+    <rect width="278" height="104" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="18" y="32" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#92400e">v1 APIRouter (Deprecated)</text>
+    <text x="18" y="56" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Maps internal user → v1 schema</text>
+    <text x="18" y="78" font-family="ui-monospace, monospace" font-size="10" fill="#b45309">Header: Deprecation: true</text>
+    <text x="18" y="94" font-family="ui-monospace, monospace" font-size="10" fill="#b45309">Header: Sunset: 2027-06-30</text>
+  </g>
+
+  <g transform="translate(352, 250)" filter="url(#sh)">
+    <rect width="278" height="104" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="18" y="32" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#14532d">v2 APIRouter (Current)</text>
+    <text x="18" y="56" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Maps internal user → v2 schema</text>
+    <text x="18" y="80" font-family="ui-monospace, monospace" font-size="10.5" fill="#15803d">first_name, last_name, roles[]</text>
+  </g>
+
+  <!-- Shared Service Layer -->
+  <g transform="translate(716, 152)" filter="url(#sh)">
+    <rect width="368" height="168" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+    <rect width="368" height="36" rx="14" fill="#4f46e5"/><rect y="22" width="368" height="14" fill="#4f46e5"/>
+    <text x="184" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">Shared Service &amp; DB Layer (No Duplication!)</text>
+    <text x="20" y="68" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">• One single get_user(user_id) source of truth</text>
+    <text x="20" y="94" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Business rules live here, NOT copied in v1 &amp; v2</text>
+    <text x="20" y="120" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Add new optional fields in-place (non-breaking!)</text>
+    <text x="20" y="146" font-family="system-ui, sans-serif" font-size="12" fill="#4338ca">• Bump version ONLY for breaking changes</text>
+  </g>
+
+  <line x1="268" y1="170" x2="344" y2="170" stroke="#d97706" stroke-width="2.5" marker-end="url(#aa)"/>
+  <line x1="268" y1="302" x2="344" y2="302" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <path d="M630,170 C670,170 670,210 708,210" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <path d="M630,302 C670,302 670,262 708,262" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <rect x="36" y="382" width="1048" height="44" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="56" y="409" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#312e81">Rule: Adding an optional field = non-breaking (keep v1). Renaming/removing a field or changing its type = breaking (create v2!).</text>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 428)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

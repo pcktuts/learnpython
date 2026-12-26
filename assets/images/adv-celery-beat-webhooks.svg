@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">Celery Beat Scheduled Jobs &amp; Signed Webhook Delivery</title>
+  <desc id="d">Diagram showing single Celery Beat scheduler pushing cron tasks to Redis and Celery workers executing idempotent cleanups and HMAC-signed webhook deliveries with retries, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#d97706"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Celery Beat — Scheduled Jobs &amp; Reliable Webhooks</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Run exactly ONE Beat scheduler to fire cron jobs; execute idempotently across scalable Celery workers</text>
+
+  <!-- Beat Scheduler -->
+  <g transform="translate(36, 122)" filter="url(#sh)">
+    <rect width="246" height="106" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <text x="123" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#92400e">Celery Beat (Single!)</text>
+    <text x="123" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">cleanup: every 20s</text>
+    <text x="123" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">digest:  crontab(8:00 UTC)</text>
+  </g>
+
+  <!-- FastAPI Webhook Trigger -->
+  <g transform="translate(36, 250)" filter="url(#sh)">
+    <rect width="246" height="96" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="123" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#312e81">FastAPI API</text>
+    <text x="123" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f46e5">POST /trigger-webhook</text>
+    <text x="123" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Queues HMAC-signed delivery</text>
+  </g>
+
+  <line x1="282" y1="175" x2="366" y2="215" stroke="#d97706" stroke-width="2.5" marker-end="url(#aa)"/>
+  <line x1="282" y1="298" x2="366" y2="255" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <!-- Redis Broker -->
+  <g transform="translate(374, 178)" filter="url(#sh)">
+    <rect width="194" height="114" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+    <rect width="194" height="32" rx="12" fill="#0d9488"/><rect y="20" width="194" height="12" fill="#0d9488"/>
+    <text x="97" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">Redis Broker</text>
+    <text x="97" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Queues scheduled &amp;</text>
+    <text x="97" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">event tasks safely</text>
+  </g>
+
+  <line x1="568" y1="235" x2="646" y2="178" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="568" y1="235" x2="646" y2="296" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <!-- Worker Task 1 -->
+  <g transform="translate(654, 118)" filter="url(#sh)">
+    <rect width="430" height="106" rx="12" fill="#fff" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="20" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">Worker: Periodic Maintenance (Idempotent)</text>
+    <text x="20" y="58" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• cleanup_expired_tokens() — safe if run twice</text>
+    <text x="20" y="78" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">• send_daily_digest() — aggregates summary email</text>
+  </g>
+
+  <!-- Worker Task 2 -->
+  <g transform="translate(654, 248)" filter="url(#sh)">
+    <rect width="430" height="106" rx="12" fill="#fff" stroke="#818cf8" stroke-width="1.8"/>
+    <text x="20" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#312e81">Worker: deliver_webhook() with HMAC Signature</text>
+    <text x="20" y="58" font-family="ui-monospace, monospace" font-size="10.5" fill="#4338ca">X-Webhook-Signature: sha256=hmac(...)</text>
+    <text x="20" y="78" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Auto-retries with exponential backoff on HTTP 5xx</text>
+  </g>
+
+  <rect x="36" y="382" width="1048" height="44" rx="10" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="56" y="409" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#78350f">Golden Rule: Never run 2 Celery Beat containers (duplicate cron jobs!), and make every task idempotent.</text>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 428)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

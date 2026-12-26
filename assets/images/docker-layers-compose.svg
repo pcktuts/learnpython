@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">Docker Layers &amp; Docker Compose Multi-Container Stack</title>
+  <desc id="d">Left shows Docker cached image layers from base Python image to app code; right shows Docker Compose network connecting frontend, backend, and postgres with persistent volume, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0284c7"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Docker Image Layers (Caching) &amp; Docker Compose</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Put rarely-changing steps first so code edits rebuild in 1 second instead of reinstalling every package</text>
+
+  <!-- LEFT: Image Layer Stack -->
+  <g transform="translate(36, 98)" filter="url(#sh)">
+    <rect width="460" height="316" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="230" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Cached Image Layers (Bottom → Top)</text>
+
+    <rect x="28" y="48" width="404" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="44" y="75" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#92400e">COPY . .   (changes often → rebuilds only this!)</text>
+
+    <rect x="28" y="102" width="404" height="44" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="44" y="129" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#14532d">RUN pip install -r requirements.txt  (CACHED ✓)</text>
+
+    <rect x="28" y="156" width="404" height="44" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="44" y="183" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#14532d">COPY requirements.txt .  (CACHED ✓)</text>
+
+    <rect x="28" y="210" width="404" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="44" y="237" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0369a1">FROM python:3.12-slim  (base layer, CACHED ✓)</text>
+
+    <text x="230" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Order matters! Always copy requirements.txt BEFORE COPY . .</text>
+  </g>
+
+  <!-- RIGHT: Docker Compose Network -->
+  <g transform="translate(526, 98)" filter="url(#sh)">
+    <rect width="558" height="316" rx="14" fill="#e0f2fe" fill-opacity="0.45" stroke="#0284c7" stroke-width="2" stroke-dasharray="7 5"/>
+    <rect x="20" y="-12" width="290" height="24" rx="12" fill="#0284c7"/>
+    <text x="165" y="4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">docker compose up  (Private Bridge Network)</text>
+
+    <!-- Frontend -->
+    <rect x="26" y="48" width="150" height="106" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.6"/>
+    <text x="101" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0369a1">frontend</text>
+    <text x="101" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">React + Nginx</text>
+    <rect x="42" y="114" width="118" height="22" rx="5" fill="#e0f2fe"/>
+    <text x="101" y="129" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0369a1">3000 → 80</text>
+
+    <!-- Backend -->
+    <rect x="204" y="48" width="150" height="106" rx="10" fill="#fff" stroke="#4f46e5" stroke-width="1.6"/>
+    <text x="279" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#312e81">backend</text>
+    <text x="279" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">FastAPI</text>
+    <rect x="220" y="114" width="118" height="22" rx="5" fill="#eef2ff"/>
+    <text x="279" y="129" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4338ca">8000 → 8000</text>
+
+    <!-- DB -->
+    <rect x="382" y="48" width="150" height="106" rx="10" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+    <text x="457" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">db</text>
+    <text x="457" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">PostgreSQL 16</text>
+    <rect x="398" y="114" width="118" height="22" rx="5" fill="#f1f5f9"/>
+    <text x="457" y="129" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#334155">db:5432 (DNS)</text>
+
+    <line x1="176" y1="101" x2="198" y2="101" stroke="#0284c7" stroke-width="2.2" marker-end="url(#ab)"/>
+    <line x1="354" y1="101" x2="376" y2="101" stroke="#0284c7" stroke-width="2.2" marker-end="url(#ab)"/>
+
+    <!-- Persistent Volume attached to db -->
+    <line x1="457" y1="154" x2="457" y2="196" stroke="#16a34a" stroke-width="2.5"/>
+    <rect x="348" y="196" width="184" height="58" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.6"/>
+    <text x="440" y="221" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#14532d">Volume: pgdata</text>
+    <text x="440" y="239" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#166534">Data survives restarts!</text>
+
+    <!-- Note inside compose -->
+    <rect x="26" y="196" width="300" height="90" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="42" y="222" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b">Container DNS Magic:</text>
+    <text x="42" y="244" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Inside Docker, backend connects to</text>
+    <text x="42" y="264" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#4338ca">@db:5432  (NOT @localhost:5432!)</text>
+  </g>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 428)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

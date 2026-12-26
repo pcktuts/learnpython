@@ -62,12 +62,33 @@ layout: table_wrappers
       </a>
     </div>
     <nav aria-label="Tutorials Mobile" class="tutorial-nav tutorial-nav-mobile">
-      <a href="{{ '/' | relative_url }}" class="tutorial-nav-link{% unless page.collection == 'postgresql' %} active{% endunless %}">Python</a>
-      <a href="{{ '/postgresql/' | relative_url }}" class="tutorial-nav-link{% if page.collection == 'postgresql' %} active{% endif %}">PostgreSQL</a>
+      {% include tutorial_nav.html %}
     </nav>
     <nav role="navigation" aria-label="Main" id="site-nav" class="site-nav">
       {% if page.collection == 'postgresql' %}
         {% include nav.html pages=site.postgresql %}
+      {% elsif page.collection == 'html_css' %}
+        {% include nav.html pages=site.html_css %}
+      {% elsif page.collection == 'javascript' %}
+        {% include nav.html pages=site.javascript %}
+      {% elsif page.collection == 'react' %}
+        {% include nav.html pages=site.react %}
+      {% elsif page.collection == 'devtools' %}
+        {% include nav.html pages=site.devtools %}
+      {% elsif page.collection == 'fastapi' %}
+        {% include nav.html pages=site.fastapi %}
+      {% elsif page.collection == 'web_fundamentals' %}
+        {% include nav.html pages=site.web_fundamentals %}
+      {% elsif page.collection == 'advanced_backend' %}
+        {% include nav.html pages=site.advanced_backend %}
+      {% elsif page.collection == 'git' %}
+        {% include nav.html pages=site.git %}
+      {% elsif page.collection == 'docker' %}
+        {% include nav.html pages=site.docker %}
+      {% elsif page.collection == 'main_project' %}
+        {% include nav.html pages=site.main_project %}
+      {% elsif page.collection == 'interview_prep' %}
+        {% include nav.html pages=site.interview_prep %}
       {% else %}
         {% include nav.html pages=site.html_pages %}
       {% endif %}
@@ -90,8 +111,7 @@ layout: table_wrappers
       {% endif %}
       {% include header_custom.html %}
       <nav aria-label="Tutorials" class="tutorial-nav tutorial-nav-desktop">
-        <a href="{{ '/' | relative_url }}" class="tutorial-nav-link{% unless page.collection == 'postgresql' %} active{% endunless %}">Python</a>
-        <a href="{{ '/postgresql/' | relative_url }}" class="tutorial-nav-link{% if page.collection == 'postgresql' %} active{% endif %}">PostgreSQL</a>
+        {% include tutorial_nav.html %}
       </nav>
       <div class="code-theme-header-wrap">
         <button
@@ -230,17 +250,23 @@ layout: table_wrappers
     .tutorial-nav {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
+      row-gap: 0.25rem;
       flex-shrink: 0;
     }
 
     .tutorial-nav-desktop {
       padding: 0 0.75rem;
+      position: relative;
+      z-index: 20;
     }
 
     .tutorial-nav-mobile {
-      padding: 0.6rem 1rem 0.25rem;
+      padding: 0.6rem 1rem 0.4rem;
       border-bottom: 1px solid #eeebee;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
     }
 
     @media (min-width: 50rem) {
@@ -252,26 +278,133 @@ layout: table_wrappers
     .tutorial-nav-link {
       display: inline-flex;
       align-items: center;
-      padding: 0.32rem 0.72rem;
+      gap: 0.3rem;
+      padding: 0.34rem 0.68rem;
+      font-family: inherit;
       font-size: 0.8125rem;
       font-weight: 500;
       line-height: 1.2;
       color: #5c5962;
+      background: transparent;
       text-decoration: none;
+      white-space: nowrap;
       border-radius: 6px;
       border: 1px solid transparent;
+      cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .tutorial-nav-link:hover {
+    .tutorial-nav-link:hover,
+    .tutorial-nav-link:focus-visible {
       color: #27262b;
       background-color: #f5f6fa;
+      outline: none;
     }
 
     .tutorial-nav-link.active {
       color: #7253ed;
       background-color: rgba(114, 83, 237, 0.08);
       border-color: rgba(114, 83, 237, 0.28);
+      font-weight: 600;
+    }
+
+    .tutorial-dropdown {
+      position: relative;
+    }
+
+    .tutorial-caret {
+      font-size: 0.7rem;
+      opacity: 0.75;
+      transition: transform 0.15s ease;
+    }
+
+    .tutorial-dropdown.open .tutorial-caret {
+      transform: rotate(180deg);
+    }
+
+    .tutorial-submenu {
+      display: none;
+      flex-direction: column;
+      min-width: 10.5rem;
+      padding: 0.35rem;
+      background-color: #ffffff;
+      border: 1px solid #e1e4eb;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+      z-index: 100;
+    }
+
+    /* Desktop floating dropdown (hover OR click) */
+    @media (min-width: 50rem) {
+      .tutorial-nav-desktop .tutorial-submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 0.2rem;
+      }
+
+      /* Invisible hover bridge so moving mouse down keeps menu open */
+      .tutorial-nav-desktop .tutorial-dropdown::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 0.35rem;
+      }
+
+      .tutorial-nav-desktop .tutorial-dropdown:hover > .tutorial-submenu,
+      .tutorial-nav-desktop .tutorial-dropdown.open > .tutorial-submenu {
+        display: flex;
+      }
+
+      .tutorial-nav-desktop .tutorial-dropdown:hover .tutorial-caret {
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Mobile inline accordion submenu */
+    .tutorial-nav-mobile .tutorial-dropdown-toggle,
+    .tutorial-nav-mobile > .tutorial-nav-link {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .tutorial-nav-mobile .tutorial-submenu {
+      box-shadow: none;
+      border: none;
+      border-left: 2px solid #e1e4eb;
+      border-radius: 0;
+      margin: 0.15rem 0 0.25rem 0.75rem;
+      padding: 0.1rem 0 0.1rem 0.5rem;
+      background: transparent;
+    }
+
+    .tutorial-nav-mobile .tutorial-dropdown.open > .tutorial-submenu,
+    .tutorial-nav-mobile .tutorial-dropdown.has-active > .tutorial-submenu {
+      display: flex;
+    }
+
+    .tutorial-submenu-link {
+      display: block;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #44434d;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tutorial-submenu-link:hover {
+      color: #27262b;
+      background-color: #f5f6fa;
+    }
+
+    .tutorial-submenu-link.active {
+      color: #7253ed;
+      background-color: rgba(114, 83, 237, 0.08);
       font-weight: 600;
     }
 
@@ -322,6 +455,136 @@ layout: table_wrappers
       width: 14px;
       height: 14px;
       display: block;
+    }
+
+    #main-content img:not(.no-lightbox) {
+      cursor: zoom-in;
+      border-radius: 8px;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    #main-content img:not(.no-lightbox):hover {
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      background-color: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(4px);
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background-color: rgba(15, 23, 42, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .img-lightbox-caption {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .img-lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .img-lightbox-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.55rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .img-lightbox-btn:hover,
+    .img-lightbox-btn:focus-visible {
+      background-color: rgba(255, 255, 255, 0.22);
+      outline: none;
+    }
+
+    .img-lightbox-btn.close-btn {
+      background-color: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.45);
+      font-size: 1.1rem;
+    }
+
+    .img-lightbox-btn.close-btn:hover {
+      background-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .img-lightbox-zoom-label {
+      min-width: 3.4rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #cbd5e1;
+    }
+
+    .img-lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 1.25rem;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .img-lightbox-stage.dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .img-lightbox-img {
+      display: block;
+      max-width: none;
+      max-height: none;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      margin: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .img-lightbox-hint {
+      text-align: center;
+      padding: 0.35rem 1rem 0.55rem;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      flex-shrink: 0;
     }
 
     .code-copy-wrapper {
@@ -684,10 +947,220 @@ layout: table_wrappers
         syncThemeControls(getCodeTheme());
       }
 
+      function initTutorialDropdowns() {
+        var dropdowns = document.querySelectorAll('.tutorial-dropdown');
+
+        function closeAll(except) {
+          dropdowns.forEach(function (dd) {
+            if (dd !== except) {
+              dd.classList.remove('open');
+              var btn = dd.querySelector('.tutorial-dropdown-toggle');
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        dropdowns.forEach(function (dd) {
+          var btn = dd.querySelector('.tutorial-dropdown-toggle');
+          if (!btn) return;
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isOpen = dd.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (dd.closest('.tutorial-nav-desktop')) {
+              closeAll(dd);
+            }
+          });
+        });
+
+        document.addEventListener('click', function () {
+          closeAll(null);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAll(null);
+          }
+        });
+      }
+
+      function initImageLightbox() {
+        var images = document.querySelectorAll('#main-content img:not(.no-lightbox)');
+        if (!images.length) return;
+
+        var overlay = document.createElement('div');
+        overlay.className = 'img-lightbox';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Image preview');
+        overlay.innerHTML =
+          '<div class="img-lightbox-toolbar">' +
+            '<span class="img-lightbox-caption"></span>' +
+            '<div class="img-lightbox-controls">' +
+              '<button type="button" class="img-lightbox-btn" data-action="zoom-out" aria-label="Zoom out" title="Zoom out (-)">−</button>' +
+              '<span class="img-lightbox-zoom-label">100%</span>' +
+              '<button type="button" class="img-lightbox-btn" data-action="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>' +
+              '<button type="button" class="img-lightbox-btn" data-action="reset" aria-label="Reset zoom" title="Reset zoom (0)">Reset</button>' +
+              '<button type="button" class="img-lightbox-btn close-btn" data-action="close" aria-label="Close preview" title="Close (Esc)">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="img-lightbox-stage"><img class="img-lightbox-img" alt="" draggable="false"></div>' +
+          '<div class="img-lightbox-hint">Scroll or press + / − to zoom · Double-click to toggle 200% · Drag to pan · Esc to close</div>';
+
+        document.body.appendChild(overlay);
+
+        var stage = overlay.querySelector('.img-lightbox-stage');
+        var previewImg = overlay.querySelector('.img-lightbox-img');
+        var captionEl = overlay.querySelector('.img-lightbox-caption');
+        var zoomLabel = overlay.querySelector('.img-lightbox-zoom-label');
+
+        var baseWidth = 0;
+        var zoom = 1;
+        var MIN_ZOOM = 0.5;
+        var MAX_ZOOM = 4;
+        var STEP = 0.25;
+
+        function computeBaseWidth() {
+          var rect = stage.getBoundingClientRect();
+          var availW = Math.max(rect.width - 40, 280);
+          var availH = Math.max(rect.height - 40, 220);
+          var natW = previewImg.naturalWidth || 1120;
+          var natH = previewImg.naturalHeight || 620;
+          var ratio = natW / natH;
+          if (availW / ratio <= availH) {
+            return availW;
+          }
+          return availH * ratio;
+        }
+
+        function applyZoom(newZoom) {
+          zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(newZoom * 100) / 100));
+          if (!baseWidth) baseWidth = computeBaseWidth();
+          previewImg.style.width = Math.round(baseWidth * zoom) + 'px';
+          previewImg.style.height = 'auto';
+          zoomLabel.textContent = Math.round(zoom * 100) + '%';
+        }
+
+        function openLightbox(imgEl) {
+          captionEl.textContent = imgEl.getAttribute('alt') || 'Image preview';
+          previewImg.alt = imgEl.getAttribute('alt') || '';
+          previewImg.src = imgEl.currentSrc || imgEl.src;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+
+          function setupSize() {
+            baseWidth = computeBaseWidth();
+            applyZoom(1);
+            stage.scrollLeft = 0;
+            stage.scrollTop = 0;
+          }
+
+          if (previewImg.complete) {
+            setupSize();
+          } else {
+            previewImg.onload = setupSize;
+          }
+        }
+
+        function closeLightbox() {
+          overlay.classList.remove('open');
+          document.body.style.overflow = '';
+          previewImg.src = '';
+        }
+
+        images.forEach(function (img) {
+          if (!img.getAttribute('title')) {
+            img.setAttribute('title', 'Click to view full screen & zoom');
+          }
+          img.addEventListener('click', function () {
+            openLightbox(img);
+          });
+        });
+
+        overlay.addEventListener('click', function (e) {
+          var actionEl = e.target.closest('[data-action]');
+          if (actionEl) {
+            var action = actionEl.getAttribute('data-action');
+            if (action === 'zoom-in') applyZoom(zoom + STEP);
+            else if (action === 'zoom-out') applyZoom(zoom - STEP);
+            else if (action === 'reset') {
+              baseWidth = computeBaseWidth();
+              applyZoom(1);
+              stage.scrollLeft = 0;
+              stage.scrollTop = 0;
+            } else if (action === 'close') closeLightbox();
+            return;
+          }
+          if (e.target === stage) {
+            closeLightbox();
+          }
+        });
+
+        previewImg.addEventListener('dblclick', function (e) {
+          e.stopPropagation();
+          applyZoom(zoom < 1.8 ? 2 : 1);
+        });
+
+        stage.addEventListener('wheel', function (e) {
+          if (!overlay.classList.contains('open')) return;
+          e.preventDefault();
+          applyZoom(zoom + (e.deltaY < 0 ? STEP : -STEP));
+        }, { passive: false });
+
+        /* Drag to pan */
+        var isDragging = false;
+        var startX = 0;
+        var startY = 0;
+        var startScrollLeft = 0;
+        var startScrollTop = 0;
+
+        stage.addEventListener('mousedown', function (e) {
+          if (e.target !== previewImg && e.target !== stage) return;
+          isDragging = true;
+          stage.classList.add('dragging');
+          startX = e.clientX;
+          startY = e.clientY;
+          startScrollLeft = stage.scrollLeft;
+          startScrollTop = stage.scrollTop;
+        });
+
+        window.addEventListener('mousemove', function (e) {
+          if (!isDragging) return;
+          stage.scrollLeft = startScrollLeft - (e.clientX - startX);
+          stage.scrollTop = startScrollTop - (e.clientY - startY);
+        });
+
+        window.addEventListener('mouseup', function () {
+          if (!isDragging) return;
+          isDragging = false;
+          stage.classList.remove('dragging');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (!overlay.classList.contains('open')) return;
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === '+' || e.key === '=') applyZoom(zoom + STEP);
+          else if (e.key === '-' || e.key === '_') applyZoom(zoom - STEP);
+          else if (e.key === '0') applyZoom(1);
+        });
+
+        window.addEventListener('resize', function () {
+          if (!overlay.classList.contains('open')) return;
+          baseWidth = computeBaseWidth();
+          applyZoom(zoom);
+        });
+      }
+
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCodeControls);
+        document.addEventListener('DOMContentLoaded', function () {
+          initCodeControls();
+          initTutorialDropdowns();
+          initImageLightbox();
+        });
       } else {
         initCodeControls();
+        initTutorialDropdowns();
+        initImageLightbox();
       }
     })();
   </script>

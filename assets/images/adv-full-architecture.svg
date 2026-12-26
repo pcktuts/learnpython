@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="t d">
+  <title id="t">Complete Production Backend Architecture — When to Use What</title>
+  <desc id="d">Reference SaaS backend architecture combining Nginx, FastAPI, Redis cache and rate limiter, Celery worker and Beat, RabbitMQ event bus, and PostgreSQL, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4f46e5"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#16a34a"/></marker>
+    <marker id="ao" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#ea580c"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">How Every Backend Building Block Fits Together</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">You don't need every tool on Day 1 — add each component only when a specific real problem appears</text>
+
+  <!-- Client + Nginx -->
+  <g transform="translate(36, 200)" filter="url(#sh)">
+    <rect width="144" height="120" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <text x="72" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28">🌐</text>
+    <text x="72" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Clients</text>
+    <text x="72" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">React · Mobile</text>
+  </g>
+  <line x1="180" y1="260" x2="216" y2="260" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <g transform="translate(222, 190)" filter="url(#sh)">
+    <rect width="136" height="140" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="68" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#312e81">Nginx</text>
+    <text x="68" y="70" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#15803d">:443 HTTPS</text>
+    <text x="68" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">Load balance</text>
+    <text x="68" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">Route / &amp; /api</text>
+  </g>
+  <line x1="358" y1="260" x2="394" y2="260" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <!-- FastAPI Core -->
+  <g transform="translate(402, 150)" filter="url(#sh)">
+    <rect width="206" height="220" rx="14" fill="#4f46e5"/>
+    <text x="103" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#fff">FastAPI API</text>
+    <rect x="18" y="62" width="170" height="32" rx="7" fill="rgba(255,255,255,0.16)"/>
+    <text x="103" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Auth · RBAC · Pydantic</text>
+    <rect x="18" y="106" width="170" height="52" rx="7" fill="rgba(255,255,255,0.16)"/>
+    <text x="103" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">BackgroundTasks</text>
+    <text x="103" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#e0e7ff">Tiny non-critical logs</text>
+    <rect x="18" y="170" width="170" height="32" rx="7" fill="rgba(255,255,255,0.16)"/>
+    <text x="103" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#fff">Stateless (scales N×)</text>
+  </g>
+
+  <!-- Right Column 4 Services -->
+  <!-- Redis (Cache + Rate Limit) -->
+  <g transform="translate(696, 96)" filter="url(#sh)">
+    <rect width="388" height="90" rx="12" fill="#fff" stroke="#22c55e" stroke-width="1.8"/>
+    <rect x="14" y="18" width="90" height="24" rx="6" fill="#dcfce7"/><text x="59" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#15803d">Redis :6379</text>
+    <text x="118" y="34" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Caching &amp; Rate Limiting</text>
+    <text x="18" y="64" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Use for: Hot reads (TTL), atomic 429 login protection, Celery broker</text>
+  </g>
+
+  <!-- PostgreSQL -->
+  <g transform="translate(696, 204)" filter="url(#sh)">
+    <rect width="388" height="90" rx="12" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+    <rect x="14" y="18" width="106" height="24" rx="6" fill="#f1f5f9"/><text x="67" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Postgres :5432</text>
+    <text x="134" y="34" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Source of Truth Database</text>
+    <text x="18" y="64" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Use for: Users, orders, jobs, ACID transactions, Alembic migrations</text>
+  </g>
+
+  <!-- Celery + Beat -->
+  <g transform="translate(696, 312)" filter="url(#sh)">
+    <rect width="388" height="90" rx="12" fill="#fff" stroke="#6366f1" stroke-width="1.8"/>
+    <rect x="14" y="18" width="110" height="24" rx="6" fill="#eef2ff"/><text x="69" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#4338ca">Celery + Beat</text>
+    <text x="138" y="34" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Python Async &amp; Cron Jobs</text>
+    <text x="18" y="64" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Use for: PDF exports, retries, % progress, scheduled digests/cleanups</text>
+  </g>
+
+  <!-- RabbitMQ -->
+  <g transform="translate(696, 420)" filter="url(#sh)">
+    <rect width="388" height="90" rx="12" fill="#fff" stroke="#ea580c" stroke-width="1.8"/>
+    <rect x="14" y="18" width="118" height="24" rx="6" fill="#fff7ed"/><text x="73" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#c2410c">RabbitMQ :5672</text>
+    <text x="146" y="34" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Durable Event Bus &amp; DLQ</text>
+    <text x="18" y="64" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Use for: Microservices (Python ↔ Node/Go), manual ACK, DLQ safety</text>
+  </g>
+
+  <!-- Connector lines from FastAPI -->
+  <path d="M608,195 C648,195 648,141 690,141" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <path d="M608,248 C648,248 648,249 690,249" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <path d="M608,295 C648,295 648,357 690,357" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <path d="M608,332 C648,332 648,465 690,465" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#ao)"/>
+
+  <!-- Watermark -->
+  <rect width="1120" height="560" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 524)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

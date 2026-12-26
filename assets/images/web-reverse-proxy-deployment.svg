@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-labelledby="t d">
+  <title id="t">Reverse Proxy (Nginx) &amp; Production Deployment Architecture</title>
+  <desc id="d">Production architecture showing internet users connecting over HTTPS 443 to Nginx reverse proxy, routing / to React static dist and /api to FastAPI 8000 backed by private PostgreSQL 5432, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="arr-p" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-t" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#0d9488"/>
+    </marker>
+    <filter id="sh" x="-6%" y="-6%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="520" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Reverse Proxy (Nginx) &amp; Production Deployment</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">One clean HTTPS domain serves both React and FastAPI — while keeping PostgreSQL locked behind a private network</text>
+
+  <!-- Private Server Boundary -->
+  <rect x="278" y="96" width="806" height="354" rx="16" fill="#eef2ff" fill-opacity="0.35" stroke="#94a3b8" stroke-dasharray="7 5" stroke-width="1.5"/>
+  <rect x="298" y="84" width="236" height="24" rx="12" fill="#334155"/>
+  <text x="416" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Cloud Server / VPS (Firewall Active)</text>
+
+  <!-- 1. Internet Users -->
+  <g transform="translate(36, 200)" filter="url(#sh)">
+    <rect width="180" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="90" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34">💻 📱</text>
+    <text x="90" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Internet Users</text>
+    <text x="90" y="112" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f46e5">https://hiretrack.app</text>
+    <text x="90" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">No port numbers needed!</text>
+  </g>
+
+  <!-- Arrow Users -> Nginx -->
+  <line x1="216" y1="274" x2="298" y2="274" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr-p)"/>
+  <text x="256" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#15803d">:443 HTTPS</text>
+
+  <!-- 2. Nginx Reverse Proxy -->
+  <g transform="translate(306, 176)" filter="url(#sh)">
+    <rect width="232" height="196" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>
+    <rect width="232" height="40" rx="14" fill="#4f46e5"/>
+    <rect y="26" width="232" height="14" fill="#4f46e5"/>
+    <text x="116" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Nginx Reverse Proxy</text>
+    <text x="20" y="70" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">✓ Public ports 80 &amp; 443 only</text>
+    <text x="20" y="96" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">✓ SSL / TLS (Let's Encrypt)</text>
+    <text x="20" y="122" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">✓ Routes / and /api/* cleanly</text>
+    <text x="20" y="148" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">✓ Same origin = no CORS pain</text>
+    <rect x="18" y="162" width="196" height="22" rx="6" fill="#dcfce7"/>
+    <text x="116" y="177" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">Firewall: ufw allow 22,80,443</text>
+  </g>
+
+  <!-- Split Arrow Top: GET / -> React dist -->
+  <path d="M538,232 C578,232 578,184 618,184" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-t)"/>
+  <rect x="546" y="162" width="58" height="20" rx="10" fill="#ccfbf1"/>
+  <text x="575" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f766e">GET /</text>
+
+  <!-- 3a. React Static Build -->
+  <g transform="translate(626, 128)" filter="url(#sh)">
+    <rect width="230" height="114" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="20" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0369a1">React Static Build</text>
+    <text x="20" y="56" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">npm run build → dist/</text>
+    <text x="20" y="78" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b">try_files $uri /index.html</text>
+    <text x="20" y="96" font-family="system-ui, sans-serif" font-size="10.5" fill="#0284c7">Prevents 404 on SPA page refresh</text>
+  </g>
+
+  <!-- Split Arrow Bottom: /api/* -> FastAPI -->
+  <path d="M538,314 C578,314 578,354 618,354" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-p)"/>
+  <rect x="544" y="362" width="62" height="20" rx="10" fill="#eef2ff"/>
+  <text x="575" y="376" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4338ca">/api/*</text>
+
+  <!-- 3b. FastAPI Backend -->
+  <g transform="translate(626, 294)" filter="url(#sh)">
+    <rect width="206" height="122" rx="12" fill="#ffffff" stroke="#818cf8" stroke-width="1.6"/>
+    <text x="20" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#312e81">FastAPI Backend</text>
+    <text x="20" y="56" font-family="ui-monospace, monospace" font-size="11.5" fill="#334155">fastapi run :8000</text>
+    <text x="20" y="78" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b">Internal port only</text>
+    <text x="20" y="98" font-family="system-ui, sans-serif" font-size="10.5" fill="#4338ca">Runs Alembic migrations first</text>
+  </g>
+
+  <!-- Arrow FastAPI -> PostgreSQL -->
+  <line x1="832" y1="355" x2="872" y2="355" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-t)"/>
+  <text x="852" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f766e">SQL</text>
+
+  <!-- 4. Private PostgreSQL -->
+  <g transform="translate(880, 276)" filter="url(#sh)">
+    <rect width="184" height="152" rx="12" fill="#ffffff" stroke="#f43f5e" stroke-width="1.8"/>
+    <text x="92" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">PostgreSQL</text>
+    <text x="92" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#334155">Port 5432 (Private)</text>
+    <text x="92" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22">🔒</text>
+    <rect x="14" y="98" width="156" height="36" rx="7" fill="#ffe4e6"/>
+    <text x="92" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#be123c">Never expose :5432</text>
+    <text x="92" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#be123c">to the public internet!</text>
+  </g>
+
+  <!-- Watermark -->
+  <rect width="1120" height="520" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 484)">
+    <rect width="208" height="24" rx="12" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="16" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>

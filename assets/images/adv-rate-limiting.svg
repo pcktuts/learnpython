@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">Redis Atomic Rate Limiting Architecture</title>
+  <desc id="d">Diagram showing per-IP and per-API-key tiered rate limiting via Redis INCR and EXPIRE returning 200 with rate headers or 429 Too Many Requests, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#16a34a"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#dc2626"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Redis Rate Limiting — Tiered &amp; Per-IP Protection</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Shared atomic Redis counters protect all FastAPI instances against brute-force logins &amp; traffic spikes</text>
+
+  <!-- Incoming clients -->
+  <g transform="translate(36, 118)" filter="url(#sh)">
+    <rect width="206" height="96" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <text x="103" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Login Brute-Force</text>
+    <text x="103" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">IP: 203.0.113.9</text>
+    <text x="103" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#dc2626">Limit: 3 req / 30s</text>
+  </g>
+  <g transform="translate(36, 236)" filter="url(#sh)">
+    <rect width="206" height="96" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <text x="103" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">API Key Tiers</text>
+    <text x="103" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">free-key → 5 / 30s</text>
+    <text x="103" y="76" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#15803d">pro-key  → 20 / 30s</text>
+  </g>
+
+  <line x1="242" y1="166" x2="310" y2="210" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="242" y1="284" x2="310" y2="240" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <!-- FastAPI Middleware/Depends + Redis -->
+  <g transform="translate(318, 128)" filter="url(#sh)">
+    <rect width="340" height="196" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+    <rect width="340" height="36" rx="14" fill="#4f46e5"/><rect y="22" width="340" height="14" fill="#4f46e5"/>
+    <text x="170" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">Redis Pipeline (INCR + EXPIRE)</text>
+    <rect x="20" y="54" width="300" height="36" rx="6" fill="#f1f5f9"/>
+    <text x="170" y="76" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">rl:/auth/login:203.0.113.9 = 4</text>
+    <text x="20" y="118" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• Atomic increment (no race conditions)</text>
+    <text x="20" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• TTL resets window automatically</text>
+    <text x="20" y="162" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• Adds X-RateLimit-Remaining header</text>
+  </g>
+
+  <!-- Allowed Path -->
+  <path d="M658,186 C710,186 710,162 762,162" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <g transform="translate(770, 114)" filter="url(#sh)">
+    <rect width="314" height="98" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="20" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">count ≤ limit → HTTP 200 OK</text>
+    <text x="20" y="58" font-family="ui-monospace, monospace" font-size="10.5" fill="#166534">X-RateLimit-Limit: 5</text>
+    <text x="20" y="76" font-family="ui-monospace, monospace" font-size="10.5" fill="#166534">X-RateLimit-Remaining: 2</text>
+  </g>
+
+  <!-- Blocked Path -->
+  <path d="M658,266 C710,266 710,290 762,290" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar)"/>
+  <g transform="translate(770, 238)" filter="url(#sh)">
+    <rect width="314" height="98" rx="12" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.8"/>
+    <text x="20" y="34" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#9f1239">count &gt; limit → HTTP 429</text>
+    <text x="20" y="58" font-family="ui-monospace, monospace" font-size="10.5" fill="#be123c">Retry-After: 18</text>
+    <text x="20" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#be123c">Request blocked before hitting DB!</text>
+  </g>
+
+  <rect x="36" y="378" width="1048" height="44" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="56" y="405" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#312e81">Why Redis instead of a Python dict? Multiple FastAPI workers share one Redis counter — an in-memory dict resets per process!</text>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 428)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

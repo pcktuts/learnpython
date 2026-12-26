@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">How Git Works — The 4 Areas Mental Model</title>
+  <desc id="d">Diagram showing Working Directory, Staging Area, Local Repository, and Remote GitHub with git add, commit, push, pull, fetch, and restore arrows, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#16a34a"/></marker>
+    <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#d97706"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">How Git Works — The 4 Areas Mental Model</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Once you picture these 4 boxes, every Git command immediately makes sense!</text>
+
+  <!-- Box 1: Working Directory -->
+  <g transform="translate(36, 114)" filter="url(#sh)">
+    <rect width="214" height="206" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <rect width="214" height="36" rx="12" fill="#d97706"/><rect y="22" width="214" height="14" fill="#d97706"/>
+    <text x="107" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">1. Working Directory</text>
+    <text x="107" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Your project files</text>
+    <text x="107" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Unsaved/untracked edits</text>
+    <rect x="24" y="122" width="166" height="58" rx="8" fill="#fffbeb"/>
+    <text x="107" y="146" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#92400e">main.py (modified)</text>
+    <text x="107" y="166" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#92400e">notes.md (new)</text>
+  </g>
+
+  <!-- Box 2: Staging Area -->
+  <g transform="translate(314, 114)" filter="url(#sh)">
+    <rect width="214" height="206" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+    <rect width="214" height="36" rx="12" fill="#4f46e5"/><rect y="22" width="214" height="14" fill="#4f46e5"/>
+    <text x="107" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">2. Staging Area (Index)</text>
+    <text x="107" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Draft snapshot box</text>
+    <text x="107" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Pick exact changes to save</text>
+    <rect x="24" y="122" width="166" height="58" rx="8" fill="#eef2ff"/>
+    <text x="107" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#4338ca">✓ main.py staged</text>
+  </g>
+
+  <!-- Box 3: Local Repository -->
+  <g transform="translate(592, 114)" filter="url(#sh)">
+    <rect width="214" height="206" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+    <rect width="214" height="36" rx="12" fill="#16a34a"/><rect y="22" width="214" height="14" fill="#16a34a"/>
+    <text x="107" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">3. Local Repo (.git/)</text>
+    <text x="107" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Permanent history</text>
+    <text x="107" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Works 100% offline!</text>
+    <rect x="24" y="122" width="166" height="58" rx="8" fill="#dcfce7"/>
+    <text x="107" y="145" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#15803d">a1b2c3 → d4e5f6</text>
+    <text x="107" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#166534">Immutable snapshots</text>
+  </g>
+
+  <!-- Box 4: Remote GitHub -->
+  <g transform="translate(870, 114)" filter="url(#sh)">
+    <rect width="214" height="206" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/>
+    <rect width="214" height="36" rx="12" fill="#1e293b"/><rect y="22" width="214" height="14" fill="#1e293b"/>
+    <text x="107" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">4. Remote (GitHub)</text>
+    <text x="107" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Shared cloud backup</text>
+    <text x="107" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">PRs, reviews &amp; CI/CD</text>
+    <rect x="24" y="122" width="166" height="58" rx="8" fill="#f1f5f9"/>
+    <text x="107" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">origin/main</text>
+  </g>
+
+  <!-- Forward arrows -->
+  <line x1="250" y1="194" x2="306" y2="194" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <text x="278" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#4338ca">git add</text>
+
+  <line x1="528" y1="194" x2="584" y2="194" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="556" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#15803d">git commit</text>
+
+  <line x1="806" y1="194" x2="862" y2="194" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <text x="834" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#4338ca">git push</text>
+
+  <!-- Return arrows below -->
+  <path d="M977,320 L977,352 L143,352 L143,328" fill="none" stroke="#16a34a" stroke-width="2.3" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <rect x="440" y="338" width="240" height="24" rx="12" fill="#dcfce7" stroke="#86efac"/>
+  <text x="560" y="354" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#14532d">git pull (= fetch + merge)</text>
+
+  <!-- Restore arrow -->
+  <line x1="306" y1="244" x2="250" y2="244" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#aa)"/>
+  <text x="278" y="264" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#b45309">restore</text>
+
+  <rect x="36" y="388" width="1048" height="38" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="56" y="412" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#312e81">Key Insight: Git is distributed — every developer has the FULL repository history locally inside the hidden .git/ folder.</text>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 428)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

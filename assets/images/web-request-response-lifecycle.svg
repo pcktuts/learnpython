@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="t d">
+  <title id="t">HTTP Request–Response Lifecycle</title>
+  <desc id="d">9-step flow from browser URL through DNS, TCP/TLS, Nginx reverse proxy, FastAPI, PostgreSQL, and back to React UI rendering, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="arr-req" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-res" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#0d9488"/>
+    </marker>
+    <filter id="sh" x="-6%" y="-6%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">HTTP Request–Response Lifecycle</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">What happens in ~150ms when a user visits https://hiretrack.app/jobs</text>
+
+  <!-- Legend -->
+  <g transform="translate(808, 28)">
+    <rect width="276" height="32" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <line x1="18" y1="16" x2="46" y2="16" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-req)"/>
+    <text x="56" y="20" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#4338ca">Request Path</text>
+    <line x1="146" y1="16" x2="174" y2="16" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-res)"/>
+    <text x="184" y="20" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">Response Path</text>
+  </g>
+
+  <!-- ================= TOP ROW: REQUEST ================= -->
+  <!-- Step 1: Browser -->
+  <g transform="translate(36, 108)" filter="url(#sh)">
+    <rect width="180" height="122" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="13" fill="#4f46e5"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">1</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Browser</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Parses URL &amp; checks</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">local cache</text>
+    <rect x="14" y="90" width="152" height="20" rx="5" fill="#eef2ff"/>
+    <text x="90" y="104" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#4338ca">GET /jobs?page=1</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="216" y1="169" x2="246" y2="169" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-req)"/>
+
+  <!-- Step 2: DNS -->
+  <g transform="translate(252, 108)" filter="url(#sh)">
+    <rect width="180" height="122" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="13" fill="#4f46e5"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">2</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">DNS Lookup</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Translates domain</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">name to server IP</text>
+    <rect x="14" y="90" width="152" height="20" rx="5" fill="#eef2ff"/>
+    <text x="90" y="104" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#4338ca">IP: 203.0.113.42</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="432" y1="169" x2="462" y2="169" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-req)"/>
+
+  <!-- Step 3: TCP + TLS -->
+  <g transform="translate(468, 108)" filter="url(#sh)">
+    <rect width="180" height="122" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="13" fill="#4f46e5"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">3</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">TCP + TLS</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Connects &amp; negotiates</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">encrypted tunnel</text>
+    <rect x="14" y="90" width="152" height="20" rx="5" fill="#dcfce7"/>
+    <text x="90" y="104" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#15803d">Port 443 · HTTPS 🔒</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="648" y1="169" x2="678" y2="169" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-req)"/>
+
+  <!-- Step 4: Nginx -->
+  <g transform="translate(684, 108)" filter="url(#sh)">
+    <rect width="180" height="122" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="13" fill="#4f46e5"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">4</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Nginx Proxy</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Terminates SSL &amp;</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">routes /api/* requests</text>
+    <rect x="14" y="90" width="152" height="20" rx="5" fill="#eef2ff"/>
+    <text x="90" y="104" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#4338ca">proxy_pass :8000</text>
+  </g>
+
+  <!-- Arrow 4->5 -->
+  <line x1="864" y1="169" x2="894" y2="169" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-req)"/>
+
+  <!-- Step 5: FastAPI -->
+  <g transform="translate(900, 108)" filter="url(#sh)">
+    <rect width="184" height="122" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="13" fill="#4f46e5"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">5</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">FastAPI App</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">CORS, JWT Auth,</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Pydantic validation</text>
+    <rect x="14" y="90" width="156" height="20" rx="5" fill="#eef2ff"/>
+    <text x="92" y="104" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#4338ca">Route handler runs</text>
+  </g>
+
+  <!-- Turning arrow 5 -> 6 (down) -->
+  <line x1="992" y1="230" x2="992" y2="306" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-req)"/>
+  <text x="1002" y="274" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#4338ca">SQL Query</text>
+
+  <!-- ================= BOTTOM ROW: RESPONSE ================= -->
+  <!-- Step 6: PostgreSQL -->
+  <g transform="translate(864, 314)" filter="url(#sh)">
+    <rect width="220" height="126" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+    <circle cx="26" cy="26" r="13" fill="#0d9488"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">6</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">PostgreSQL DB</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Runs indexed SELECT</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">query on private port</text>
+    <rect x="14" y="92" width="192" height="22" rx="5" fill="#ccfbf1"/>
+    <text x="110" y="107" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f766e">Port 5432 · returns rows</text>
+  </g>
+
+  <!-- Arrow 6->7 (left) -->
+  <line x1="864" y1="377" x2="824" y2="377" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-res)"/>
+
+  <!-- Step 7: FastAPI JSON Response -->
+  <g transform="translate(592, 314)" filter="url(#sh)">
+    <rect width="224" height="126" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+    <circle cx="26" cy="26" r="13" fill="#0d9488"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">7</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">HTTP Response</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Serializes Pydantic</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">output schema to JSON</text>
+    <rect x="14" y="92" width="196" height="22" rx="5" fill="#ccfbf1"/>
+    <text x="112" y="107" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f766e">200 OK · application/json</text>
+  </g>
+
+  <!-- Arrow 7->8 (left) -->
+  <line x1="592" y1="377" x2="552" y2="377" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-res)"/>
+
+  <!-- Step 8: Encrypted Return -->
+  <g transform="translate(320, 314)" filter="url(#sh)">
+    <rect width="224" height="126" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+    <circle cx="26" cy="26" r="13" fill="#0d9488"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">8</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Network Return</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Nginx encrypts &amp;</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">streams back over HTTPS</text>
+    <rect x="14" y="92" width="196" height="22" rx="5" fill="#ccfbf1"/>
+    <text x="112" y="107" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f766e">{"items":[...], "total":24}</text>
+  </g>
+
+  <!-- Arrow 8->9 (left) -->
+  <line x1="320" y1="377" x2="280" y2="377" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-res)"/>
+
+  <!-- Step 9: React UI Render -->
+  <g transform="translate(36, 314)" filter="url(#sh)">
+    <rect width="236" height="126" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+    <circle cx="26" cy="26" r="13" fill="#0d9488"/>
+    <text x="26" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">9</text>
+    <text x="48" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">React Renders UI</text>
+    <text x="16" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Parses JSON, updates</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">state, displays Job Cards</text>
+    <rect x="14" y="92" width="208" height="22" rx="5" fill="#dcfce7"/>
+    <text x="118" y="107" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#15803d">User sees live jobs on screen!</text>
+  </g>
+
+  <!-- Key takeaway strip -->
+  <rect x="36" y="468" width="1048" height="42" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="56" y="494" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#312e81">Key Concept: HTTP is stateless — every protected request must resend proof of identity (e.g., Authorization: Bearer &lt;JWT&gt;).</text>
+
+  <!-- Watermark -->
+  <rect width="1120" height="560" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 524)">
+    <rect width="208" height="24" rx="12" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="16" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>

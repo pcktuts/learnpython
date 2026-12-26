@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="t d">
+  <title id="t">RabbitMQ Work Queue + Dead Letter Queue (DLQ) Architecture</title>
+  <desc id="d">Diagram showing FastAPI publishing persistent order events to RabbitMQ exchange and orders queue, worker doing manual ACK on success or NACK to dead letter queue orders.dlq on failure, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#16a34a"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#dc2626"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="500" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">RabbitMQ — Durable Queue &amp; Dead Letter Queue (DLQ)</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Zero lost messages: manual ACK removes completed orders; failed poison messages route safely to orders.dlq</text>
+
+  <!-- Producer -->
+  <g transform="translate(36, 146)" filter="url(#sh)">
+    <rect width="194" height="148" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="97" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#312e81">FastAPI Producer</text>
+    <text x="97" y="68" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#4f46e5">POST /orders</text>
+    <text x="97" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">delivery_mode = 2</text>
+    <text x="97" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">(persisted on disk)</text>
+  </g>
+
+  <line x1="230" y1="220" x2="294" y2="220" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <!-- RabbitMQ Broker Box -->
+  <rect x="302" y="98" width="442" height="296" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <rect x="322" y="86" width="248" height="24" rx="12" fill="#ea580c"/>
+  <text x="446" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">RabbitMQ (:5672 · UI :15672)</text>
+
+  <!-- Main Queue -->
+  <g transform="translate(334, 134)" filter="url(#sh)">
+    <rect width="378" height="84" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a3412">orders.process (durable=True)</text>
+    <rect x="18" y="42" width="68" height="26" rx="5" fill="#fed7aa"/><text x="52" y="59" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9a3412">#101</text>
+    <rect x="94" y="42" width="68" height="26" rx="5" fill="#fed7aa"/><text x="128" y="59" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9a3412">#102</text>
+    <rect x="170" y="42" width="68" height="26" rx="5" fill="#fed7aa"/><text x="204" y="59" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9a3412">#103</text>
+    <text x="256" y="59" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">FIFO order queue</text>
+  </g>
+
+  <!-- DLQ -->
+  <g transform="translate(334, 286)" filter="url(#sh)">
+    <rect width="378" height="84" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="18" y="28" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991b1b">orders.dlq (Dead Letter Queue)</text>
+    <text x="18" y="54" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Stores rejected/poison messages for inspection</text>
+    <text x="18" y="72" font-family="system-ui, sans-serif" font-size="10.5" fill="#b91c1c">No infinite crash loop blocking healthy orders!</text>
+  </g>
+
+  <!-- Dead letter arrow -->
+  <line x1="523" y1="218" x2="523" y2="280" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <text x="534" y="254" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#b91c1c">basic_nack(requeue=False)</text>
+
+  <!-- Consumer Worker -->
+  <g transform="translate(822, 128)" filter="url(#sh)">
+    <rect width="260" height="122" rx="12" fill="#fff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="130" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#14532d">Order Worker (consumer.py)</text>
+    <text x="18" y="60" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• prefetch_count = 1 (fair dispatch)</text>
+    <text x="18" y="82" font-family="system-ui, sans-serif" font-size="11.5" fill="#15803d">• Valid → basic_ack() ✓</text>
+    <text x="18" y="104" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">• Bad data → basic_nack() → DLQ</text>
+  </g>
+
+  <!-- DLQ Monitor Worker -->
+  <g transform="translate(822, 286)" filter="url(#sh)">
+    <rect width="260" height="84" rx="12" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="130" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">DLQ Inspector (dlq_consumer.py)</text>
+    <text x="130" y="56" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Logs &amp; alerts devs on failed orders</text>
+  </g>
+
+  <line x1="712" y1="176" x2="816" y2="176" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <line x1="712" y1="328" x2="816" y2="328" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- Guidance -->
+  <rect x="36" y="418" width="510" height="44" rx="10" fill="#dcfce7" stroke="#86efac"/>
+  <text x="54" y="445" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#14532d">✓ USE FOR: Polyglot microservices, guaranteed delivery, DLQ</text>
+  <rect x="574" y="418" width="510" height="44" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="592" y="445" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#312e81">Tip: Any language (Python, Node, Go) can consume the same queue</text>
+
+  <rect width="1120" height="500" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 468)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

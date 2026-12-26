@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="t d">
+  <title id="t">Celery + Redis Distributed Worker Architecture</title>
+  <desc id="d">Diagram showing FastAPI enqueueing export jobs into Redis broker, Celery worker reporting progress and retries to Redis result backend, and client polling status, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <marker id="at" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#0d9488"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="500" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Celery + Redis — Distributed Async Job Processing</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Separate worker process with progress updates (0% → 100%), auto-retries with backoff &amp; cancellation</text>
+
+  <!-- Client -->
+  <g transform="translate(36, 152)" filter="url(#sh)">
+    <rect width="174" height="176" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <text x="87" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Client</text>
+    <rect x="14" y="62" width="146" height="24" rx="5" fill="#eef2ff"/>
+    <text x="87" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#4338ca">POST /exports</text>
+    <rect x="14" y="96" width="146" height="24" rx="5" fill="#ccfbf1"/>
+    <text x="87" y="112" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f766e">GET /exports/{id}</text>
+    <rect x="14" y="130" width="146" height="24" rx="5" fill="#ffe4e6"/>
+    <text x="87" y="146" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#be123c">POST .../cancel</text>
+  </g>
+
+  <line x1="210" y1="214" x2="276" y2="214" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="276" y1="262" x2="210" y2="262" stroke="#0d9488" stroke-width="2.5" marker-end="url(#at)"/>
+  <text x="243" y="280" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f766e">202 task_id</text>
+
+  <!-- FastAPI -->
+  <g transform="translate(284, 152)" filter="url(#sh)">
+    <rect width="194" height="176" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="97" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#312e81">FastAPI API</text>
+    <text x="16" y="72" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Enqueues job .delay()</text>
+    <text x="16" y="96" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Never blocks request</text>
+    <text x="16" y="120" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Polls AsyncResult</text>
+    <text x="16" y="144" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Revokes cancelled job</text>
+  </g>
+
+  <!-- Redis Broker Top -->
+  <g transform="translate(556, 102)" filter="url(#sh)">
+    <rect width="234" height="114" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect width="234" height="32" rx="12" fill="#d97706"/><rect y="20" width="234" height="12" fill="#d97706"/>
+    <text x="117" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fff">Redis Broker (DB 0)</text>
+    <text x="117" y="60" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#334155">Queue of pending jobs</text>
+    <text x="117" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Survives FastAPI restarts!</text>
+  </g>
+
+  <!-- Redis Backend Bottom -->
+  <g transform="translate(556, 260)" filter="url(#sh)">
+    <rect width="234" height="124" rx="12" fill="#fff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect width="234" height="32" rx="12" fill="#0d9488"/><rect y="20" width="234" height="12" fill="#0d9488"/>
+    <text x="117" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fff">Result Backend (DB 1)</text>
+    <text x="117" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f766e">PENDING → PROGRESS(60%)</text>
+    <text x="117" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#15803d">→ SUCCESS {file_url}</text>
+    <text x="117" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b">Polled by GET /exports/{id}</text>
+  </g>
+
+  <!-- Celery Workers Right -->
+  <g transform="translate(866, 134)" filter="url(#sh)">
+    <rect width="218" height="214" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+    <rect width="218" height="34" rx="12" fill="#4f46e5"/><rect y="22" width="218" height="12" fill="#4f46e5"/>
+    <text x="109" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff">Celery Worker(s)</text>
+    <text x="18" y="64" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">✓ Separate OS process</text>
+    <text x="18" y="88" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Updates % progress</text>
+    <text x="18" y="112" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Auto-retry + backoff</text>
+    <text x="18" y="136" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">• Writes CSV/PDF export</text>
+    <rect x="16" y="156" width="186" height="40" rx="7" fill="#eef2ff"/>
+    <text x="109" y="173" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#4338ca">Win: --pool=solo</text>
+    <text x="109" y="188" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#4338ca">Linux: prefork scale</text>
+  </g>
+
+  <!-- Connections -->
+  <path d="M478,192 C515,192 518,158 550,158" fill="none" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="790" y1="158" x2="860" y2="188" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="860" y1="294" x2="796" y2="320" stroke="#0d9488" stroke-width="2.5" marker-end="url(#at)"/>
+  <path d="M550,320 C518,320 515,288 484,288" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#at)"/>
+
+  <!-- Guidance bar -->
+  <rect x="36" y="418" width="510" height="44" rx="10" fill="#dcfce7" stroke="#86efac"/>
+  <text x="54" y="445" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#14532d">✓ USE FOR: Exports, PDFs, bulk emails, ML tasks, retries + status</text>
+  <rect x="574" y="418" width="510" height="44" rx="10" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="592" y="445" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#78350f">⚡ SCALE: Spin up 5 worker containers without touching FastAPI</text>
+
+  <rect width="1120" height="500" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 468)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>

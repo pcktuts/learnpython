@@ -21,7 +21,7 @@
 title: LPM Tutorials
 email: pcktuts@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Beginner-friendly study material for Python and PostgreSQL tutorials from our online class.
+  Beginner-friendly full-stack study material for Python, PostgreSQL, HTML & CSS, JavaScript, React, FastAPI, and a job-ready capstone project.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: jekyllrb
@@ -36,11 +36,66 @@ collections:
   postgresql:
     output: true
     permalink: /postgresql/:path/
+  html_css:
+    output: true
+    permalink: /html-css/:path/
+  javascript:
+    output: true
+    permalink: /javascript/:path/
+  react:
+    output: true
+    permalink: /react/:path/
+  devtools:
+    output: true
+    permalink: /devtools/:path/
+  fastapi:
+    output: true
+    permalink: /fastapi/:path/
+  web_fundamentals:
+    output: true
+    permalink: /web-fundamentals/:path/
+  advanced_backend:
+    output: true
+    permalink: /advanced-backend/:path/
+  git:
+    output: true
+    permalink: /git/:path/
+  docker:
+    output: true
+    permalink: /docker/:path/
+  main_project:
+    output: true
+    permalink: /main-project/:path/
+  interview_prep:
+    output: true
+    permalink: /interview-prep/:path/
 
 just_the_docs:
   collections:
     postgresql:
       name: PostgreSQL
+    html_css:
+      name: HTML & CSS
+    javascript:
+      name: JavaScript
+    react:
+      name: React
+    devtools:
+      name: Chrome DevTools
+    fastapi:
+      name: FastAPI
+    web_fundamentals:
+      name: Web & Deployment
+    advanced_backend:
+      name: Advanced Backend
+    git:
+      name: Git & GitHub
+    docker:
+      name: Docker
+    main_project:
+      name: Main Project
+    interview_prep:
+      name: Interview Prep
 
 # Exclude from processing.
 # The following items will not be processed, by default.

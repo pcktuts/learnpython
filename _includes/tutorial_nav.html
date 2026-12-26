@@ -1,0 +1,76 @@
+{% assign col = page.collection %}
+{% assign is_programming = false %}
+{% unless col == 'postgresql' or col == 'html_css' or col == 'javascript' or col == 'react' or col == 'devtools' or col == 'fastapi' or col == 'web_fundamentals' or col == 'advanced_backend' or col == 'git' or col == 'docker' or col == 'main_project' or col == 'interview_prep' %}
+  {% assign is_programming = true %}
+{% endunless %}
+{% assign is_frontend = false %}
+{% if col == 'html_css' or col == 'javascript' or col == 'react' or col == 'devtools' %}
+  {% assign is_frontend = true %}
+{% endif %}
+{% assign is_backend = false %}
+{% if col == 'fastapi' or col == 'web_fundamentals' or col == 'advanced_backend' %}
+  {% assign is_backend = true %}
+{% endif %}
+{% assign is_tools = false %}
+{% if col == 'git' or col == 'docker' %}
+  {% assign is_tools = true %}
+{% endif %}
+
+<div class="tutorial-dropdown{% if is_programming %} has-active{% endif %}">
+  <button type="button" class="tutorial-nav-link tutorial-dropdown-toggle{% if is_programming %} active{% endif %}" aria-expanded="false" aria-haspopup="true">
+    <span>Programming</span>
+    <span class="tutorial-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="tutorial-submenu" role="menu">
+    <a role="menuitem" href="{{ '/' | relative_url }}" class="tutorial-submenu-link{% if is_programming %} active{% endif %}">Python</a>
+  </div>
+</div>
+
+<div class="tutorial-dropdown{% if is_frontend %} has-active{% endif %}">
+  <button type="button" class="tutorial-nav-link tutorial-dropdown-toggle{% if is_frontend %} active{% endif %}" aria-expanded="false" aria-haspopup="true">
+    <span>Frontend</span>
+    <span class="tutorial-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="tutorial-submenu" role="menu">
+    <a role="menuitem" href="{{ '/html-css/' | relative_url }}" class="tutorial-submenu-link{% if col == 'html_css' %} active{% endif %}">HTML &amp; CSS</a>
+    <a role="menuitem" href="{{ '/javascript/' | relative_url }}" class="tutorial-submenu-link{% if col == 'javascript' %} active{% endif %}">JavaScript</a>
+    <a role="menuitem" href="{{ '/react/' | relative_url }}" class="tutorial-submenu-link{% if col == 'react' %} active{% endif %}">React</a>
+    <a role="menuitem" href="{{ '/devtools/' | relative_url }}" class="tutorial-submenu-link{% if col == 'devtools' %} active{% endif %}">Chrome DevTools</a>
+  </div>
+</div>
+
+<div class="tutorial-dropdown{% if is_backend %} has-active{% endif %}">
+  <button type="button" class="tutorial-nav-link tutorial-dropdown-toggle{% if is_backend %} active{% endif %}" aria-expanded="false" aria-haspopup="true">
+    <span>Backend</span>
+    <span class="tutorial-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="tutorial-submenu" role="menu">
+    <a role="menuitem" href="{{ '/fastapi/' | relative_url }}" class="tutorial-submenu-link{% if col == 'fastapi' %} active{% endif %}">FastAPI</a>
+    <a role="menuitem" href="{{ '/web-fundamentals/' | relative_url }}" class="tutorial-submenu-link{% if col == 'web_fundamentals' %} active{% endif %}">Web &amp; Deployment</a>
+    <a role="menuitem" href="{{ '/advanced-backend/' | relative_url }}" class="tutorial-submenu-link{% if col == 'advanced_backend' %} active{% endif %}">Advanced Backend</a>
+  </div>
+</div>
+
+<div class="tutorial-dropdown{% if col == 'postgresql' %} has-active{% endif %}">
+  <button type="button" class="tutorial-nav-link tutorial-dropdown-toggle{% if col == 'postgresql' %} active{% endif %}" aria-expanded="false" aria-haspopup="true">
+    <span>Database</span>
+    <span class="tutorial-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="tutorial-submenu" role="menu">
+    <a role="menuitem" href="{{ '/postgresql/' | relative_url }}" class="tutorial-submenu-link{% if col == 'postgresql' %} active{% endif %}">PostgreSQL</a>
+  </div>
+</div>
+
+<div class="tutorial-dropdown{% if is_tools %} has-active{% endif %}">
+  <button type="button" class="tutorial-nav-link tutorial-dropdown-toggle{% if is_tools %} active{% endif %}" aria-expanded="false" aria-haspopup="true">
+    <span>Tools</span>
+    <span class="tutorial-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="tutorial-submenu" role="menu">
+    <a role="menuitem" href="{{ '/git/' | relative_url }}" class="tutorial-submenu-link{% if col == 'git' %} active{% endif %}">Git &amp; GitHub</a>
+    <a role="menuitem" href="{{ '/docker/' | relative_url }}" class="tutorial-submenu-link{% if col == 'docker' %} active{% endif %}">Docker</a>
+  </div>
+</div>
+
+<a href="{{ '/main-project/' | relative_url }}" class="tutorial-nav-link{% if col == 'main_project' %} active{% endif %}">Main Project</a>
+<a href="{{ '/interview-prep/' | relative_url }}" class="tutorial-nav-link{% if col == 'interview_prep' %} active{% endif %}">Interview Prep</a>

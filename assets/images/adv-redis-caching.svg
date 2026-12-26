@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="t d">
+  <title id="t">Redis Cache-Aside Pattern &amp; Invalidation</title>
+  <desc id="d">Architecture diagram showing Redis cache HIT vs MISS path with TTL and cache invalidation on PATCH/DELETE, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#16a34a"/></marker>
+    <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#d97706"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#dc2626"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#4f46e5"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+  <rect width="1120" height="500" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Redis Caching — Cache-Aside Pattern &amp; Invalidation</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Turn 1.5s repeated DB queries into ~2ms memory hits while keeping writes fresh with invalidation</text>
+
+  <!-- Client -->
+  <g transform="translate(36, 176)" filter="url(#sh)">
+    <rect width="180" height="126" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <text x="90" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Client</text>
+    <text x="90" y="70" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#4f46e5">GET /products/1</text>
+    <text x="90" y="92" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#dc2626">PATCH /products/1</text>
+  </g>
+
+  <line x1="216" y1="239" x2="290" y2="239" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#ab)"/>
+
+  <!-- FastAPI -->
+  <g transform="translate(298, 160)" filter="url(#sh)">
+    <rect width="234" height="158" rx="12" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="117" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#312e81">FastAPI API</text>
+    <text x="18" y="64" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">1. Check Redis key first</text>
+    <text x="18" y="86" font-family="system-ui, sans-serif" font-size="11.5" fill="#15803d">• HIT → X-Cache: HIT (~2ms)</text>
+    <text x="18" y="108" font-family="system-ui, sans-serif" font-size="11.5" fill="#b45309">• MISS → DB → setex(TTL=60s)</text>
+    <text x="18" y="132" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">• Write → DEL product:{id}</text>
+  </g>
+
+  <!-- Redis Top Right -->
+  <g transform="translate(690, 96)" filter="url(#sh)">
+    <rect width="390" height="132" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <rect width="390" height="34" rx="12" fill="#16a34a"/>
+    <rect y="22" width="390" height="12" fill="#16a34a"/>
+    <text x="195" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">Redis In-Memory Cache (:6379)</text>
+    <text x="20" y="62" font-family="ui-monospace, monospace" font-size="11.5" fill="#0f172a">product:1  → {"id":1,"price":799}</text>
+    <text x="20" y="84" font-family="ui-monospace, monospace" font-size="11.5" fill="#0f172a">products:list → [...] (TTL: 60s)</text>
+    <rect x="20" y="96" width="166" height="22" rx="5" fill="#dcfce7"/>
+    <text x="103" y="111" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">Fast: ~2ms · Tracks Hits/Miss</text>
+  </g>
+
+  <!-- Slow DB Bottom Right -->
+  <g transform="translate(690, 266)" filter="url(#sh)">
+    <rect width="390" height="122" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <rect width="390" height="34" rx="12" fill="#d97706"/>
+    <rect y="22" width="390" height="12" fill="#d97706"/>
+    <text x="195" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fff">Database (Source of Truth)</text>
+    <text x="20" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Heavy SQL joins / aggregations (~1.5s)</text>
+    <text x="20" y="88" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Only queried on Cache MISS or writes (POST/PATCH/DEL)</text>
+  </g>
+
+  <!-- Arrows FastAPI <-> Redis & DB -->
+  <path d="M532,196 C600,196 610,144 682,144" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="610" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">GET / HIT</text>
+  <path d="M532,218 C600,218 610,186 682,186" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <text x="614" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#dc2626">DEL on write</text>
+  <path d="M532,276 C600,276 610,326 682,326" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#aa)"/>
+  <text x="610" y="338" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">On MISS</text>
+
+  <!-- Bottom guidance -->
+  <rect x="36" y="418" width="510" height="44" rx="10" fill="#dcfce7" stroke="#86efac"/>
+  <text x="54" y="445" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#14532d">✓ USE FOR: Read-heavy catalogs, stats, leaderboards, sessions</text>
+  <rect x="574" y="418" width="510" height="44" rx="10" fill="#ffe4e6" stroke="#fda4af"/>
+  <text x="592" y="445" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9f1239">✕ AVOID AS: Sole permanent DB or without TTL/invalidation</text>
+
+  <rect width="1120" height="500" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 468)"><rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/><text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text></g>
+</svg>
