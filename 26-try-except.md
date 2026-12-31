@@ -2,7 +2,7 @@
 layout: page
 title: Try Except - Exception Handling 
 permalink: /try-except/
-nav_order: 25
+nav_order: 20
 
 
 
@@ -48,6 +48,30 @@ Output
 ```text
 Invalid number format
 ```
+
+## Generic Exception (`except Exception as e`)
+
+If you don't know *which* error might happen (or want a final safety net), catch the base **`Exception`** class. Always put **specific exceptions first** and `Exception` **last**!
+
+```python
+try:
+    items = [10, 20, 30]
+    print(items[5])  # IndexError — not explicitly handled!
+except ValueError:
+    print("Invalid number format")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+except Exception as e:
+    print(f"Unexpected error ({type(e).__name__}): {e}")
+```
+
+Output
+{: .label .label-green }
+```text
+Unexpected error (IndexError): list index out of range
+```
+
+> **Best Practice:** Always use `except Exception as e:` instead of a bare `except:`. A bare `except:` hides *everything* — even `Ctrl+C` (`KeyboardInterrupt`)! Catch specific errors whenever you can, and use `Exception` only as a fallback (for example, to log the error cleanly).
 
 
 ## Else

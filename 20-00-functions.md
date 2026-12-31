@@ -2,7 +2,7 @@
 layout: page
 title: Functions
 permalink: /functions/
-nav_order: 20
+nav_order: 21
 has_children: true
 
 

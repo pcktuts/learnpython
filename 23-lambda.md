@@ -2,7 +2,7 @@
 layout: page
 title: Lambda 
 permalink: /lambda/
-nav_order: 23
+nav_order: 24
 
 
 ---
