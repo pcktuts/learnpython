@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="t d">
+  <title id="t">Big O in Real Backends: Bad O(n^2) vs Fixed O(n)</title>
+  <desc id="d">Comparison of bad nested loop and N+1 database query against fixed dictionary hash map and SQL JOIN or WHERE IN batch query, showing latency and space-time tradeoff, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e11d48"/></marker>
+    <marker id="ag" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#16a34a"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+
+  <rect width="1120" height="460" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Real Backend Impact: Bad O(n²) vs Fixed O(n)</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">The #1 cause of slow APIs in production: nested loops in Python and N+1 queries against PostgreSQL</text>
+
+  <!-- LEFT: BAD -->
+  <g transform="translate(36, 92)" filter="url(#sh)">
+    <rect width="504" height="316" rx="14" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <rect width="504" height="38" rx="14" fill="#e11d48"/><rect y="24" width="504" height="14" fill="#e11d48"/>
+    <text x="252" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#fff">✕ BAD — Nested Loop / N+1 Queries  O(n²)</text>
+
+    <rect x="24" y="56" width="456" height="90" rx="9" fill="#0f172a"/>
+    <text x="38" y="80" font-family="monospace" font-size="12" fill="#fda4af"># Python nested loop — O(n²)</text>
+    <text x="38" y="100" font-family="monospace" font-size="12" fill="#f8fafc">for user in users:        # 1,000 times</text>
+    <text x="38" y="120" font-family="monospace" font-size="12" fill="#fbbf24">    if user.id in banned: # scans 1,000 items!</text>
+    <text x="38" y="138" font-family="monospace" font-size="11.5" fill="#94a3b8"># OR: SELECT * FROM orders WHERE user_id = ? (1,000x!)</text>
+
+    <!-- Visual storm -->
+    <rect x="24" y="164" width="128" height="72" rx="9" fill="#fff" stroke="#e11d48"/>
+    <text x="88" y="193" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#881337">FastAPI</text>
+    <text x="88" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#be123c">1,000 users</text>
+
+    <line x1="152" y1="180" x2="294" y2="180" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="152" y1="194" x2="294" y2="194" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="152" y1="208" x2="294" y2="208" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="152" y1="222" x2="294" y2="222" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="223" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#be123c">1,001 DB queries!</text>
+
+    <rect x="302" y="164" width="178" height="72" rx="9" fill="#fff" stroke="#e11d48"/>
+    <text x="391" y="193" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#881337">PostgreSQL / List</text>
+    <text x="391" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#be123c">Overloaded CPU 🔥</text>
+
+    <!-- Metrics -->
+    <rect x="24" y="252" width="456" height="48" rx="9" fill="#ffe4e6" stroke="#fb7185"/>
+    <text x="252" y="274" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#881337">10,000 items → 100,000,000 checks!</text>
+    <text x="252" y="291" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#be123c">Works fine on 10 test rows — CRASHES / times out in production!</text>
+  </g>
+
+  <!-- Arrow in middle -->
+  <text x="560" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#16a34a">→</text>
+
+  <!-- RIGHT: FIXED -->
+  <g transform="translate(580, 92)" filter="url(#sh)">
+    <rect width="504" height="316" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <rect width="504" height="38" rx="14" fill="#16a34a"/><rect y="24" width="504" height="14" fill="#16a34a"/>
+    <text x="252" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#fff">✓ FIXED — set / dict Map or SQL JOIN  O(n)</text>
+
+    <rect x="24" y="56" width="456" height="90" rx="9" fill="#0f172a"/>
+    <text x="38" y="80" font-family="monospace" font-size="12" fill="#86efac"># Convert once to a set — O(n) total!</text>
+    <text x="38" y="100" font-family="monospace" font-size="12" fill="#f8fafc">banned_set = set(banned)  # O(n) memory</text>
+    <text x="38" y="120" font-family="monospace" font-size="12" fill="#86efac">for user in users:        # 1,000 times</text>
+    <text x="38" y="138" font-family="monospace" font-size="11.5" fill="#94a3b8">    if user.id in banned_set: # O(1) instant!</text>
+
+    <!-- Clean 1 batch query -->
+    <rect x="24" y="164" width="128" height="72" rx="9" fill="#fff" stroke="#16a34a"/>
+    <text x="88" y="193" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">FastAPI</text>
+    <text x="88" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#166534">1,000 users</text>
+
+    <line x1="152" y1="200" x2="294" y2="200" stroke="#16a34a" stroke-width="3" marker-end="url(#ag)"/>
+    <text x="223" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">1 JOIN / WHERE IN</text>
+
+    <rect x="302" y="164" width="178" height="72" rx="9" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="391" y="193" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">PostgreSQL + Index</text>
+    <text x="391" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#166534">Smooth &amp; fast ⚡</text>
+
+    <!-- Metrics -->
+    <rect x="24" y="252" width="456" height="48" rx="9" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="252" y="274" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#14532d">10,000 items → ~10,000 lookups (10,000× fewer!)</text>
+    <text x="252" y="291" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#166534">Space–Time Tradeoff: spend a tiny bit of RAM for huge speed gains</text>
+  </g>
+
+  <rect width="1120" height="460" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 426)">
+    <rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>

@@ -9,6 +9,10 @@ nav_order: 11
 
 **SOLID** is 5 practical guidelines for writing code that stays **easy to read, test, and change** as a project grows — and one of the most common backend interview topics!
 
+![Visual guide to all five SOLID principles — Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion — with bad vs fixed summaries and LPM watermark]({{ '/assets/images/adv-solid-principles.svg' | relative_url }})
+
+*(Click the diagram to zoom full-screen.)*
+
 | Letter | Principle | One-Line Meaning |
 |:-------|:----------|:-----------------|
 | **S** | **Single Responsibility** | One class = one clear job (one reason to change) |

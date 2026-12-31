@@ -18,7 +18,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: LPM Tutorials
+title: Learn Programming Malayalam
 email: pcktuts@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   Beginner-friendly full-stack study material for Python, PostgreSQL, HTML & CSS, JavaScript, React, FastAPI, and a job-ready capstone project.

@@ -9,6 +9,10 @@ nav_order: 10
 
 These 3 patterns eliminate messy `if/elif/elif` chains and **third-party vendor lock-in** in real payment, discount, and notification systems.
 
+![Diagram explaining Strategy, Factory, and Adapter design patterns with real-world analogies and payment gateway examples with LPM watermark]({{ '/assets/images/adv-patterns-behavioral.svg' | relative_url }})
+
+*(Click the diagram to zoom full-screen.)*
+
 ## Plain-English Guide (Read This First!)
 
 | Pattern | Real-Life Analogy | Problem It Solves | Why It Matters |

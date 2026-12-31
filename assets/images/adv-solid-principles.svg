@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="t d">
+  <title id="t">SOLID Principles Visual Guide</title>
+  <desc id="d">Visual overview of all five SOLID principles — Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion — with bad vs fixed summaries, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+
+  <rect width="1120" height="500" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">SOLID Principles — 5 Rules for Clean, Testable Backend Code</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Write code that stays easy to read, extend, and unit-test when features and teams grow</text>
+
+  <!-- S -->
+  <g transform="translate(36, 94)" filter="url(#sh)">
+    <rect width="198" height="346" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="1.8"/>
+    <rect width="198" height="58" rx="14" fill="#4f46e5"/><rect y="40" width="198" height="18" fill="#4f46e5"/>
+    <text x="99" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="900" fill="#fff">S</text>
+    <text x="99" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#312e81">Single</text>
+    <text x="99" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#312e81">Responsibility</text>
+    <text x="99" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">One class = one job</text>
+    <text x="99" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">(one reason to change)</text>
+    <rect x="14" y="164" width="170" height="72" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="24" y="182" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#be123c">✕ BAD</text>
+    <text x="24" y="200" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">UserManager saves DB,</text>
+    <text x="24" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">sends SMTP email,</text>
+    <text x="24" y="230" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">&amp; builds PDF reports</text>
+    <rect x="14" y="248" width="170" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="24" y="266" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">✓ FIXED</text>
+    <text x="24" y="284" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• UserRepo (DB)</text>
+    <text x="24" y="300" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• WelcomeMailer</text>
+    <text x="24" y="316" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• ReportExporter</text>
+  </g>
+
+  <!-- O -->
+  <g transform="translate(248, 94)" filter="url(#sh)">
+    <rect width="198" height="346" rx="14" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect width="198" height="58" rx="14" fill="#0284c7"/><rect y="40" width="198" height="18" fill="#0284c7"/>
+    <text x="99" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="900" fill="#fff">O</text>
+    <text x="99" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0c4a6e">Open /</text>
+    <text x="99" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0c4a6e">Closed</text>
+    <text x="99" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Extend with new code,</text>
+    <text x="99" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">don't edit old tested code</text>
+    <rect x="14" y="164" width="170" height="72" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="24" y="182" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#be123c">✕ BAD</text>
+    <text x="24" y="200" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">Giant if/elif chain</text>
+    <text x="24" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">edited for every new</text>
+    <text x="24" y="230" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">discount or payment</text>
+    <rect x="14" y="248" width="170" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="24" y="266" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">✓ FIXED</text>
+    <text x="24" y="284" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Discount ABC/Protocol</text>
+    <text x="24" y="300" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Add new DiwaliPromo</text>
+    <text x="24" y="316" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">  class — zero old edits!</text>
+  </g>
+
+  <!-- L -->
+  <g transform="translate(460, 94)" filter="url(#sh)">
+    <rect width="198" height="346" rx="14" fill="#fff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect width="198" height="58" rx="14" fill="#0d9488"/><rect y="40" width="198" height="18" fill="#0d9488"/>
+    <text x="99" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="900" fill="#fff">L</text>
+    <text x="99" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#134e4a">Liskov</text>
+    <text x="99" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#134e4a">Substitution</text>
+    <text x="99" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Subclasses must work</text>
+    <text x="99" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">anywhere parent is used</text>
+    <rect x="14" y="164" width="170" height="72" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="24" y="182" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#be123c">✕ BAD</text>
+    <text x="24" y="200" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">GuestUser inherits User</text>
+    <text x="24" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">but raises Error on</text>
+    <text x="24" y="230" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">save() or delete()</text>
+    <rect x="14" y="248" width="170" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="24" y="266" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">✓ FIXED</text>
+    <text x="24" y="284" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Every child honors</text>
+    <text x="24" y="300" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">  parent's contract</text>
+    <text x="24" y="316" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• No surprise crashes</text>
+  </g>
+
+  <!-- I -->
+  <g transform="translate(672, 94)" filter="url(#sh)">
+    <rect width="198" height="346" rx="14" fill="#fff" stroke="#d97706" stroke-width="1.8"/>
+    <rect width="198" height="58" rx="14" fill="#d97706"/><rect y="40" width="198" height="18" fill="#d97706"/>
+    <text x="99" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="900" fill="#fff">I</text>
+    <text x="99" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#78350f">Interface</text>
+    <text x="99" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#78350f">Segregation</text>
+    <text x="99" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Small focused interfaces,</text>
+    <text x="99" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">no unused dummy methods</text>
+    <rect x="14" y="164" width="170" height="72" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="24" y="182" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#be123c">✕ BAD</text>
+    <text x="24" y="200" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">One fat Storage ABC</text>
+    <text x="24" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">forcing ReadOnly class</text>
+    <text x="24" y="230" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">to stub delete()</text>
+    <rect x="14" y="248" width="170" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="24" y="266" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">✓ FIXED</text>
+    <text x="24" y="284" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Split into Readable,</text>
+    <text x="24" y="300" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">  Writable, Deletable</text>
+    <text x="24" y="316" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Implement only needed</text>
+  </g>
+
+  <!-- D -->
+  <g transform="translate(884, 94)" filter="url(#sh)">
+    <rect width="198" height="346" rx="14" fill="#fff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect width="198" height="58" rx="14" fill="#7c3aed"/><rect y="40" width="198" height="18" fill="#7c3aed"/>
+    <text x="99" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="900" fill="#fff">D</text>
+    <text x="99" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#4c1d95">Dependency</text>
+    <text x="99" y="101" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#4c1d95">Inversion</text>
+    <text x="99" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Depend on abstractions,</text>
+    <text x="99" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">not hardcoded vendors</text>
+    <rect x="14" y="164" width="170" height="72" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="24" y="182" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#be123c">✕ BAD</text>
+    <text x="24" y="200" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">OrderService creates</text>
+    <text x="24" y="215" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">StripeSDK() directly</text>
+    <text x="24" y="230" font-family="system-ui, sans-serif" font-size="10.5" fill="#881337">inside checkout()</text>
+    <rect x="14" y="248" width="170" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="24" y="266" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d">✓ FIXED</text>
+    <text x="24" y="284" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Inject Notifier/Repo</text>
+    <text x="24" y="300" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">• Easy FastAPI Depends()</text>
+    <text x="24" y="316" font-family="system-ui, sans-serif" font-size="10.5" fill="#14532d">  &amp; fake pytest mocks!</text>
+  </g>
+
+  <rect width="1120" height="500" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 466)">
+    <rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>

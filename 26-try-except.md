@@ -2,7 +2,7 @@
 layout: page
 title: Try Except - Exception Handling 
 permalink: /try-except/
-nav_order: 26
+nav_order: 25
 
 
 

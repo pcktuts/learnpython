@@ -27,6 +27,8 @@ Real production backends don't make users wait 10 seconds for a welcome email, P
 | **12** | [API Gateway]({{ '/advanced-backend/api-gateway/' | relative_url }}) | — | Single smart front door vs reverse proxy diagram |
 | **13** | [Distributed Systems Intro]({{ '/advanced-backend/distributed-systems/' | relative_url }}) | — | CAP Theorem, timeouts, idempotency, circuit breaker & consistency |
 | **14** | [Vertical vs Horizontal Scaling]({{ '/advanced-backend/scaling/' | relative_url }}) | — | Scale Up vs Scale Out, stateless apps, load balancers & read replicas |
+| **15** | [Big O Notation & Performance]({{ '/advanced-backend/big-o-notation/' | relative_url }}) | None | Growth curves, `O(n)` vs `O(log n)` vs `O(1)`, N+1 fixes & Python benchmark |
+| **16** | [Async, Multithreading & the GIL]({{ '/advanced-backend/concurrency-parallelism-gil/' | relative_url }}) | None | Sync vs concurrency vs parallelism, `Lock`, GIL explained & runnable benchmark |
 | **Guide** | [When to Use What?]({{ '/advanced-backend/when-to-use-what/' | relative_url }}) | — | Complete architecture diagram, decision matrix & quiz |
 
 ## Prerequisites

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="t d">
+  <title id="t">Sync vs Concurrency vs Parallelism</title>
+  <desc id="d">Visual timeline comparing Synchronous execution, Concurrency (interleaved on 1 core like one waiter), and Parallelism (simultaneous across multiple CPU cores like multiple chefs), watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+
+  <rect width="1120" height="500" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">Synchronous vs Concurrency vs Parallelism</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">The classic Restaurant Analogy: one waiter serving 3 tables (Concurrency) vs 3 chefs cooking at once (Parallelism)</text>
+
+  <!-- ROW 1: SYNC -->
+  <g transform="translate(36, 92)" filter="url(#sh)">
+    <rect width="1048" height="114" rx="14" fill="#fff1f2" stroke="#fb7185" stroke-width="1.6"/>
+    <rect x="18" y="18" width="210" height="78" rx="10" fill="#e11d48"/>
+    <text x="123" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#fff">1. Synchronous</text>
+    <text x="123" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ffe4e6">One task finishes before next</text>
+    <text x="123" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#fecdd3">1 slow waiter — waits idle</text>
+
+    <!-- Timeline -->
+    <g transform="translate(254, 24)">
+      <text x="0" y="10" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#881337">CPU Core 1 Timeline →</text>
+      <rect x="0"   y="20" width="210" height="36" rx="7" fill="#4f46e5"/>
+      <text x="105" y="43" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">Task A (1s wait)</text>
+      <rect x="218" y="20" width="210" height="36" rx="7" fill="#0284c7"/>
+      <text x="323" y="43" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">Task B (1s wait)</text>
+      <rect x="436" y="20" width="210" height="36" rx="7" fill="#d97706"/>
+      <text x="541" y="43" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff">Task C (1s wait)</text>
+      <text x="0" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#be123c">Total time = 1s + 1s + 1s = 3.0s (Task B &amp; C stare at the wall waiting for A!)</text>
+    </g>
+
+    <rect x="932" y="34" width="98" height="46" rx="9" fill="#fff" stroke="#e11d48"/>
+    <text x="981" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#be123c">~3.0s</text>
+    <text x="981" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#881337">Slowest</text>
+  </g>
+
+  <!-- ROW 2: CONCURRENCY -->
+  <g transform="translate(36, 224)" filter="url(#sh)">
+    <rect width="1048" height="114" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="1.6"/>
+    <rect x="18" y="18" width="210" height="78" rx="10" fill="#4f46e5"/>
+    <text x="123" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#fff">2. Concurrency</text>
+    <text x="123" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#e0e7ff">Switch tasks during I/O waits</text>
+    <text x="123" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#c7d2fe">1 smart waiter · 3 tables</text>
+
+    <g transform="translate(254, 24)">
+      <text x="0" y="10" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#312e81">Single Core — Interleaved (async/await or threading) →</text>
+      <!-- Waiting overlapping bars -->
+      <rect x="0"   y="18" width="28"  height="14" rx="3" fill="#4f46e5"/>
+      <rect x="28"  y="18" width="194" height="14" rx="3" fill="#c7d2fe" stroke="#4f46e5" stroke-dasharray="3,2"/>
+      <rect x="222" y="18" width="28"  height="14" rx="3" fill="#4f46e5"/>
+      <text x="125" y="29" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#312e81">Task A waits on DB/API</text>
+
+      <rect x="28"  y="36" width="28"  height="14" rx="3" fill="#0284c7"/>
+      <rect x="56"  y="36" width="194" height="14" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-dasharray="3,2"/>
+      <rect x="250" y="36" width="28"  height="14" rx="3" fill="#0284c7"/>
+      <text x="153" y="47" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0c4a6e">Task B waits on HTTP</text>
+
+      <rect x="56"  y="54" width="28"  height="14" rx="3" fill="#d97706"/>
+      <rect x="84"  y="54" width="194" height="14" rx="3" fill="#fde68a" stroke="#d97706" stroke-dasharray="3,2"/>
+      <rect x="278" y="54" width="28"  height="14" rx="3" fill="#d97706"/>
+      <text x="181" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#78350f">Task C waits on File</text>
+
+      <text x="330" y="47" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">← All 3 waits overlap! Zero idle time!</text>
+      <text x="0" y="80" font-family="system-ui, sans-serif" font-size="10.5" fill="#4338ca">Best for I/O-bound work: FastAPI APIs, database queries, HTTP calls, file reads</text>
+    </g>
+
+    <rect x="932" y="34" width="98" height="46" rx="9" fill="#fff" stroke="#4f46e5"/>
+    <text x="981" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#3730a3">~1.0s</text>
+    <text x="981" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#4338ca">I/O fast!</text>
+  </g>
+
+  <!-- ROW 3: PARALLELISM -->
+  <g transform="translate(36, 356)" filter="url(#sh)">
+    <rect width="1048" height="114" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+    <rect x="18" y="18" width="210" height="78" rx="10" fill="#16a34a"/>
+    <text x="123" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#fff">3. Parallelism</text>
+    <text x="123" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#dcfce7">Run truly simultaneously</text>
+    <text x="123" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#bbf7d0">3 chefs cooking at once!</text>
+
+    <g transform="translate(254, 24)">
+      <text x="0" y="10" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#14532d">Multiple CPU Cores (multiprocessing / Celery workers) →</text>
+      <rect x="0" y="18" width="220" height="15" rx="4" fill="#4f46e5"/>
+      <text x="110" y="29" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Core 1: Task A (heavy CPU)</text>
+
+      <rect x="0" y="36" width="220" height="15" rx="4" fill="#0284c7"/>
+      <text x="110" y="47" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Core 2: Task B (heavy CPU)</text>
+
+      <rect x="0" y="54" width="220" height="15" rx="4" fill="#d97706"/>
+      <text x="110" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Core 3: Task C (heavy CPU)</text>
+
+      <text x="242" y="47" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">← Runs at the exact same instant!</text>
+      <text x="0" y="80" font-family="system-ui, sans-serif" font-size="10.5" fill="#166534">Best for CPU-bound work: PDF/video/image processing, ML, big calculations</text>
+    </g>
+
+    <rect x="932" y="34" width="98" height="46" rx="9" fill="#fff" stroke="#16a34a"/>
+    <text x="981" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#14532d">~1.0s</text>
+    <text x="981" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#15803d">CPU fast!</text>
+  </g>
+
+  <rect width="1120" height="500" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 466)">
+    <rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>

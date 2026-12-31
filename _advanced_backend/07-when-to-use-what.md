@@ -2,7 +2,7 @@
 layout: page
 title: When to Use What?
 permalink: /advanced-backend/when-to-use-what/
-nav_order: 16
+nav_order: 18
 ---
 
 # Architecture Decision Guide: When to Use What?

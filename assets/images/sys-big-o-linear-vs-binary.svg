@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 510" role="img" aria-labelledby="t d">
+  <title id="t">Linear Search vs Binary Search vs Hash Lookup</title>
+  <desc id="d">Visual comparison showing how finding value 47 takes many steps in O(n) linear scan, only 3-4 steps in O(log n) binary search / B-Tree index, and 1 step in O(1) hash dict/Redis lookup, watermarked with LPM.</desc>
+  <defs>
+    <pattern id="lpm-wm" width="180" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="20" y="60" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#4f46e5" fill-opacity="0.055">LPM</text>
+    </pattern>
+    <marker id="ai" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker>
+    <marker id="ag" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#16a34a"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+  </defs>
+
+  <rect width="1120" height="510" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">How Search Actually Works: O(n) vs O(log n) vs O(1)</text>
+  <text x="36" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Goal: find target value 47 inside sorted user IDs — compare how many checks each approach needs</text>
+
+  <!-- ROW 1: O(n) Linear Search -->
+  <g transform="translate(36, 92)" filter="url(#sh)">
+    <rect width="1048" height="112" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="1.6"/>
+    <rect x="18" y="18" width="160" height="76" rx="10" fill="#4f46e5"/>
+    <text x="98" y="47" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#fff">O(n) Linear</text>
+    <text x="98" y="67" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#e0e7ff">Check one by one</text>
+    <text x="98" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#c7d2fe">1M rows = 1M checks</text>
+
+    <!-- Array boxes (12 elements: 3,7,11,15,19,24,29,34,39,43,47,52) -->
+    <g transform="translate(204, 34)" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+      <rect x="0"   y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="26"  y="26" text-anchor="middle" fill="#475569">3</text>
+      <rect x="60"  y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="86"  y="26" text-anchor="middle" fill="#475569">7</text>
+      <rect x="120" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="146" y="26" text-anchor="middle" fill="#475569">11</text>
+      <rect x="180" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="206" y="26" text-anchor="middle" fill="#475569">15</text>
+      <rect x="240" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="266" y="26" text-anchor="middle" fill="#475569">19</text>
+      <rect x="300" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="326" y="26" text-anchor="middle" fill="#475569">24</text>
+      <rect x="360" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="386" y="26" text-anchor="middle" fill="#475569">29</text>
+      <rect x="420" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="446" y="26" text-anchor="middle" fill="#475569">34</text>
+      <rect x="480" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="506" y="26" text-anchor="middle" fill="#475569">39</text>
+      <rect x="540" y="0" width="52" height="42" rx="7" fill="#fff" stroke="#a5b4fc"/><text x="566" y="26" text-anchor="middle" fill="#475569">43</text>
+      <rect x="600" y="0" width="52" height="42" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="626" y="26" text-anchor="middle" fill="#14532d">47</text>
+      <rect x="660" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="686" y="26" text-anchor="middle" fill="#94a3b8">52</text>
+
+      <!-- Step indicator line -->
+      <line x1="26" y1="-10" x2="626" y2="-10" stroke="#4f46e5" stroke-width="2" marker-end="url(#ai)"/>
+      <text x="326" y="-15" text-anchor="middle" font-size="10.5" fill="#4338ca">1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 checks!</text>
+      <text x="356" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">Same as: <tspan font-family="monospace">47 in my_list</tspan>  or  PostgreSQL <tspan font-weight="800">Full Table Scan</tspan> (no index)</text>
+    </g>
+
+    <rect x="936" y="34" width="94" height="42" rx="8" fill="#fff" stroke="#4f46e5"/>
+    <text x="983" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#312e81">11 steps</text>
+    <text x="983" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Slow at scale</text>
+  </g>
+
+  <!-- ROW 2: O(log n) Binary Search -->
+  <g transform="translate(36, 222)" filter="url(#sh)">
+    <rect width="1048" height="122" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="18" y="23" width="160" height="76" rx="10" fill="#0284c7"/>
+    <text x="98" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#fff">O(log n)</text>
+    <text x="98" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#e0f2fe">Cut in half each step</text>
+    <text x="98" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#bae6fd">1M rows = ~20 checks!</text>
+
+    <g transform="translate(204, 38)" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+      <!-- Greyed left half -->
+      <rect x="0"   y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="26"  y="26" text-anchor="middle" fill="#94a3b8">3</text>
+      <rect x="60"  y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="86"  y="26" text-anchor="middle" fill="#94a3b8">7</text>
+      <rect x="120" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="146" y="26" text-anchor="middle" fill="#94a3b8">11</text>
+      <rect x="180" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="206" y="26" text-anchor="middle" fill="#94a3b8">15</text>
+      <rect x="240" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="266" y="26" text-anchor="middle" fill="#94a3b8">19</text>
+      <!-- Mid 1: 24 -->
+      <rect x="300" y="0" width="52" height="42" rx="7" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="326" y="26" text-anchor="middle" fill="#0c4a6e">24</text>
+      <text x="326" y="-12" text-anchor="middle" font-size="10" fill="#0369a1">① 47&gt;24</text>
+
+      <rect x="360" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="386" y="26" text-anchor="middle" fill="#94a3b8">29</text>
+      <rect x="420" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="446" y="26" text-anchor="middle" fill="#94a3b8">34</text>
+      <!-- Mid 2: 39 -->
+      <rect x="480" y="0" width="52" height="42" rx="7" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="506" y="26" text-anchor="middle" fill="#0c4a6e">39</text>
+      <text x="506" y="-12" text-anchor="middle" font-size="10" fill="#0369a1">② 47&gt;39</text>
+
+      <rect x="540" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="566" y="26" text-anchor="middle" fill="#94a3b8">43</text>
+      <!-- Found: 47 -->
+      <rect x="600" y="0" width="52" height="42" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="626" y="26" text-anchor="middle" fill="#14532d">47</text>
+      <text x="626" y="-12" text-anchor="middle" font-size="10" fill="#15803d">③ Found!</text>
+
+      <rect x="660" y="0" width="52" height="42" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="686" y="26" text-anchor="middle" fill="#94a3b8">52</text>
+
+      <!-- Curved jump arrows -->
+      <path d="M352,21 Q416,-4 480,18" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <path d="M532,21 Q566,2 600,18" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="356" y="64" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Skips half every time (needs sorted data) · Same as: <tspan font-weight="800">PostgreSQL B-Tree Index</tspan> (<tspan font-family="monospace">CREATE INDEX</tspan>)</text>
+    </g>
+
+    <rect x="936" y="38" width="94" height="42" rx="8" fill="#fff" stroke="#0284c7"/>
+    <text x="983" y="56" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0c4a6e">3 steps</text>
+    <text x="983" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#0369a1">Blazing fast</text>
+  </g>
+
+  <!-- ROW 3: O(1) Hash Lookup -->
+  <g transform="translate(36, 362)" filter="url(#sh)">
+    <rect width="1048" height="106" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+    <rect x="18" y="15" width="160" height="76" rx="10" fill="#16a34a"/>
+    <text x="98" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#fff">O(1) Hash</text>
+    <text x="98" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#dcfce7">Jump straight there!</text>
+    <text x="98" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#bbf7d0">1M rows = 1 step!</text>
+
+    <g transform="translate(204, 24)" font-family="system-ui, sans-serif">
+      <rect x="0" y="0" width="168" height="48" rx="9" fill="#fff" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="84" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Key: "47"</text>
+      <text x="84" y="38" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#166534">users["47"]</text>
+
+      <line x1="168" y1="24" x2="226" y2="24" stroke="#16a34a" stroke-width="2.4" marker-end="url(#ag)"/>
+
+      <rect x="234" y="0" width="186" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="327" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">hash("47") → slot #7</text>
+      <text x="327" y="38" text-anchor="middle" font-size="10.5" fill="#166534">Instant math calculation</text>
+
+      <line x1="420" y1="24" x2="478" y2="24" stroke="#16a34a" stroke-width="2.4" marker-end="url(#ag)"/>
+
+      <rect x="486" y="0" width="224" height="48" rx="9" fill="#16a34a"/>
+      <text x="598" y="21" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Direct Hit: {"id": 47, ...}</text>
+      <text x="598" y="38" text-anchor="middle" font-size="10.5" fill="#dcfce7">Zero scanning! Instant answer!</text>
+
+      <text x="356" y="68" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">Same as: Python <tspan font-family="monospace">dict</tspan> / <tspan font-family="monospace">set</tspan>  ·  <tspan font-weight="800">Redis GET cache</tspan>  ·  Uses extra O(n) memory</text>
+    </g>
+
+    <rect x="936" y="32" width="94" height="42" rx="8" fill="#fff" stroke="#16a34a"/>
+    <text x="983" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#14532d">1 step!</text>
+    <text x="983" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#15803d">Best speed</text>
+  </g>
+
+  <rect width="1120" height="510" rx="14" fill="url(#lpm-wm)" pointer-events="none"/>
+  <g transform="translate(882, 476)">
+    <rect width="208" height="22" rx="11" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-opacity="0.28"/>
+    <text x="104" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">LPM · Learn Programming Malayalam</text>
+  </g>
+</svg>
